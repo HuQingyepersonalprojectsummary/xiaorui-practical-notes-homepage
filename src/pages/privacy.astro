@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+import { XiaoruiLogo } from '../components/SocialIcons';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
+---
+
+<BaseLayout
+  title={`隐私政策 / Privacy Policy — ${SITE_CONFIG.brandName}`}
+  description="小瑞实用笔记-日记笔记小说写作一站式工具（XiaoRui Practical Notes）中英双语隐私政策：纯本地离线优先、AES-256 整库加密、零账号、零追踪、零数据收集。"
+>
+  <header class="sticky top-0 z-30 border-b border-forest-deep/10 bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 sm:px-8">
+      <a href="/" class="inline-flex items-center gap-2.5">
+        <XiaoruiLogo className="h-7 w-7" />
+        <span class="text-[15px] font-semibold text-forest-deep">
+          {SITE_CONFIG.brandName}
+        </span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#zh"
+          class="rounded-lg border border-forest-deep/12 bg-white px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-forest-primary/40 hover:text-forest-deep"
+        >
+          简体中文
+        </a>
+        <a
+          href="#en"
+          class="rounded-lg border border-forest-deep/12 bg-white px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-forest-primary/40 hover:text-forest-deep"
+        >
+          English
+        </a>
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-forest-deep px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-forest-primary"
+        >
+          <ArrowLeft class="h-3.5 w-3.5" />
+          <span>返回首页</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+    {/* Page Hero */}
+    <div class="rounded-2xl border border-forest-deep/10 bg-white p-6 shadow-xs sm:p-8">
+      <div class="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-forest-primary">
+        <ShieldCheck class="h-3.5 w-3.5" />
+        <span>Microsoft Store 合规 · 纯本地离线零收集</span>
+      </div>
+      <h1 class="font-editorial mt-3 text-3xl font-semibold text-forest-deep sm:text-4xl">
+        隐私政策 / Privacy Policy
+      </h1>
+      <div class="mt-4 grid grid-cols-1 gap-2 border-t border-forest-deep/8 pt-4 text-xs text-ink-muted sm:grid-cols-3">
+        <div>
+          <span class="font-semibold text-ink">适用应用 / App：</span>
+          {SITE_CONFIG.fullTitle}（{SITE_CONFIG.brandEn}）
+        </div>
+        <div>
+          <span class="font-semibold text-ink">生效日期 / Effective：</span>2026-12-20
+        </div>
+        <div>
+          <span class="font-semibold text-ink">最近更新 / Updated：</span>2026-12-20
+        </div>
+      </div>
+    </div>
+
+    {/* Chinese Section */}
+    <article
+      id="zh"
+      class="mt-8 scroll-mt-24 space-y-6 rounded-2xl border border-forest-deep/10 bg-white p-6 shadow-xs sm:p-9"
+    >
+      <h2 class="font-editorial border-b border-forest-deep/10 pb-3 text-2xl font-semibold text-forest-deep">
+        一、中文版（简体中文）
+      </h2>
+
+      <section class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">1. 概述与核心承诺</h3>
+        <p>
+          <strong class="font-semibold text-ink">{SITE_CONFIG.fullTitle}</strong>（以下简称「本应用」）是一款<strong class="font-semibold text-ink">纯本地、离线优先、全库加密</strong>的 Windows 桌面写作与知识管理工具。我们高度重视您的个人隐私与数据主权，并作出以下核心承诺：
+        </p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="text-ink">零账号、零追踪、零广告</strong>：本应用不要求注册账号，不集成任何第三方统计 SDK、广告 SDK 或行为分析服务。</li>
+          <li><strong class="text-ink">不收集、不上传个人数据</strong>：开发者<strong>不会</strong>收集、存储、上传、出售、出租或向任何第三方共享您的笔记内容、日记、小说稿件、图片附件、设备标识符、IP 地址或使用习惯数据。</li>
+          <li><strong class="text-ink">数据 100% 归您本地掌控</strong>：您的全部文档与媒体文件默认仅保存在您自己的电脑硬盘或 U 盘便携目录中，并采用 <strong>SQLCipher（AES-256）+ AES-256-GCM</strong> 全链路本地加密存储。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">2. 系统权限与本地能力使用说明（Windows 桌面应用合规披露）</h3>
+        <p>为实现完整的桌面写作、安全加密与导入导出体验，本应用在 Windows 系统中仅在您主动触发对应功能时使用以下本地能力：</p>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>
+            <strong class="text-ink">本地文件系统读写权限</strong>：用于在本地应用数据目录（<code class="rounded bg-sage-soft px-1.5 py-0.5 font-mono text-xs text-forest-deep">%LOCALAPPDATA%\MKNoteNext</code>）或您选择的 U 盘便携目录（<code class="rounded bg-sage-soft px-1.5 py-0.5 font-mono text-xs text-forest-deep">&lt;程序目录&gt;\Data</code>）创建、读取和备份加密知识库（<code class="font-mono text-xs">vault.db</code>、<code class="font-mono text-xs">revisions.db</code>、<code class="font-mono text-xs">vault.key</code> 与加密防崩溃恢复日志）；仅在您主动点击「导入」「导出」「备份」或「恢复」时，读写您通过系统对话框明确指定的本地文件或文件夹。
+          </li>
+          <li>
+            <strong class="text-ink">剪贴板访问</strong>：仅在您主动执行复制、粘贴、粘贴图片或 Vim 系统剪贴板操作时读写 Windows 剪贴板，不会在后台静默监控或上传剪贴板内容。
+          </li>
+          <li>
+            <strong class="text-ink">区域截图（Ctrl+Shift+A）</strong>：仅在您主动按下截图快捷键或点击截图按钮时捕获您框选的屏幕区域；截图数据全程在内存中直接加密入库，不会在磁盘留下任何明文临时图片。
+          </li>
+          <li>
+            <strong class="text-ink">Windows Hello 生物识别 / PIN 与 Windows DPAPI</strong>：仅用于您主动开启「本地应用锁」或保护本地主密钥 <code class="font-mono text-xs">vault.key</code>；相关认证完全由 Windows 操作系统原生安全模块在本地完成，本应用无法获取或存储您的指纹、面部信息或系统 PIN。
+          </li>
+          <li>
+            <strong class="text-ink">内置离线编辑内核（WebView2 沙箱）</strong>：内置的富文本与 Markdown 编辑器完全加载自本地离线打包资源，并强制拦截全部外部网络请求（返回 <code class="font-mono text-xs">HTTP 403</code>），不加载任何外部 CDN 脚本、远程字体或追踪像素。
+          </li>
+          <li>
+            <strong class="text-ink">可选的自建 WebDAV / NAS 同步（默认关闭）</strong>：仅在您于「偏好设置」中手动填写个人 WebDAV / 私有 NAS 地址与凭据并开启同步后，本应用才会与<strong>您本人指定的服务器</strong>通信；默认开启端到端加密（E2EE，<code class="font-mono text-xs">MKS2</code> AES-256-GCM + PBKDF2-SHA512），密文在本机加密后再上传，开发者无法接触您的同步地址、凭据或数据。
+          </li>
+          <li>
+            <strong class="text-ink">Microsoft Store 授权与内购（仅限微软应用商店渠道）</strong>：若您通过 Microsoft Store 下载本应用并选择订阅或买断增值授权，订单支付、账单处理与授权校验均由 <strong>Microsoft Store（Windows.Services.Store）</strong> 直接完成；开发者不会收集或接触您的银行卡、支付宝/微信等支付凭据或个人财务信息。
+          </li>
+        </ol>
+      </section>
+
+      <section class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">3. 数据存储、安全保护与删除</h3>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="text-ink">完全自主管理</strong>：您可随时通过内置导出功能将全部笔记导出为标准 Markdown（<code class="font-mono text-xs">.md</code>）、HTML、PDF 或加密备份包（<code class="font-mono text-xs">.mkbackup</code>）。</li>
+          <li><strong class="text-ink">彻底删除数据</strong>：您可随时在应用内「彻底删除」指定文档；若希望清除本机全部数据，卸载本应用后手动删除 <code class="rounded bg-sage-soft px-1.5 py-0.5 font-mono text-xs text-forest-deep">%LOCALAPPDATA%\MKNoteNext</code>（或便携版 <code class="font-mono text-xs">Data</code> 目录）即可彻底移除，云端不留存任何副本。</li>
+          <li><strong class="text-ink">密码保管提示</strong>：因本应用不设云端账号且不收集您的主密码或同步口令，请务必妥善保管各类密码；一旦遗忘，开发者在技术上无法代为找回或解密。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">4. 未成年人隐私保护与政策更新</h3>
+        <p>本应用不收集任何年龄段用户的个人信息，亦不面向儿童收集任何数据。如未来新增涉及网络或隐私的功能，我们将在本页面更新隐私政策并同步更新「最近更新」日期。</p>
+      </section>
+
+      <section class="space-y-2 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">5. 联系我们</h3>
+        <p>
+          如您对本隐私政策或数据安全有任何疑问或建议，请通过 GitHub Issues 联系开发者：
+          <a
+            href="https://github.com/vicky-clair/xiaorui-mknote/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-forest-primary underline underline-offset-2 hover:text-forest-deep"
+          >
+            https://github.com/vicky-clair/xiaorui-mknote/issues
+          </a>
+        </p>
+      </section>
+    </article>
+
+    {/* English Section */}
+    <article
+      id="en"
+      class="mt-8 scroll-mt-24 space-y-6 rounded-2xl border border-forest-deep/10 bg-white p-6 shadow-xs sm:p-9"
+    >
+      <h2 class="font-editorial border-b border-forest-deep/10 pb-3 text-2xl font-semibold text-forest-deep">
+        II. English Version
+      </h2>
+
+      <section class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">1. Overview &amp; Core Commitment</h3>
+        <p>
+          <strong class="font-semibold text-ink">{SITE_CONFIG.brandEn}</strong> ("the App") is a <strong class="font-semibold text-ink">local-first, offline-only, end-to-end encrypted</strong> Windows desktop writing and knowledge management application for diaries, notes, and long-form fiction.
+        </p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="text-ink">No Accounts, No Telemetry, No Ads</strong>: The App requires no user registration and contains zero third-party analytics SDKs, advertising frameworks, or telemetry trackers.</li>
+          <li><strong class="text-ink">Zero Personal Data Collection</strong>: The developer does <strong>NOT</strong> collect, transmit, store, sell, rent, or share your notes, manuscripts, images, attachments, device identifiers, IP addresses, or usage statistics with the developer or any third party.</li>
+          <li><strong class="text-ink">100% Local Data Ownership</strong>: All documents and attachments remain exclusively on your local storage or portable USB drive, protected by <strong>SQLCipher (AES-256)</strong> and per-item <strong>AES-256-GCM</strong> local encryption.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">2. Local System Capabilities &amp; Permissions Disclosure</h3>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li><strong class="text-ink">Local File System Access</strong>: Used strictly to store, read, and back up your local encrypted vault inside <code class="rounded bg-sage-soft px-1.5 py-0.5 font-mono text-xs text-forest-deep">%LOCALAPPDATA%\MKNoteNext</code> or your portable <code class="font-mono text-xs">Data/</code> folder, and to import/export files explicitly selected by you via Windows file dialogs.</li>
+          <li><strong class="text-ink">Clipboard Access</strong>: Accessed solely when you explicitly copy, paste, paste images, or use Vim clipboard operations. Never monitored or transmitted in the background.</li>
+          <li><strong class="text-ink">In-Memory Region Screen Capture (Ctrl+Shift+A)</strong>: Activated strictly on user trigger; screenshots are encrypted directly in memory into your vault without saving plaintext temporary files to disk.</li>
+          <li><strong class="text-ink">Windows Hello &amp; Windows DPAPI</strong>: Handled entirely by Windows OS locally to unlock the app or protect <code class="font-mono text-xs">vault.key</code>. The App never accesses or stores biometric data or your system PIN.</li>
+          <li><strong class="text-ink">Offline WebView2 Sandbox</strong>: Embedded editors load exclusively from local bundled assets; all outbound external network requests are strictly blocked (<code class="font-mono text-xs">HTTP 403</code>).</li>
+          <li><strong class="text-ink">Optional User-Configured WebDAV / Private NAS Sync (Disabled by Default)</strong>: Connects only to the server URL you explicitly configure, with client-side End-to-End Encryption (<code class="font-mono text-xs">MKS2</code> AES-256-GCM + PBKDF2-SHA512) enabled by default.</li>
+          <li><strong class="text-ink">Microsoft Store Licensing &amp; In-App Purchases</strong>: When installed via Microsoft Store, all billing, payment processing, and license verification are handled directly by <strong>Microsoft (Windows.Services.Store)</strong>. The developer never receives payment details or financial information.</li>
+        </ol>
+      </section>
+
+      <section class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">3. Data Control, Deletion &amp; Children's Privacy</h3>
+        <p>
+          You may export your notes at any time to standard Markdown (<code class="font-mono text-xs">.md</code>), HTML, PDF, or encrypted <code class="font-mono text-xs">.mkbackup</code> archives, or permanently delete all local data by uninstalling the App and deleting <code class="font-mono text-xs">%LOCALAPPDATA%\MKNoteNext</code>. Forgotten vault or note passwords cannot be recovered by the developer. The App does not collect personal information from anyone, including children under 13.
+        </p>
+      </section>
+
+      <section class="space-y-2 text-[14.5px] leading-relaxed text-ink-muted">
+        <h3 class="text-base font-semibold text-forest-deep">4. Contact Information</h3>
+        <p>
+          Questions or security inquiries may be submitted via GitHub Issues:
+          <a
+            href="https://github.com/vicky-clair/xiaorui-mknote/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-forest-primary underline underline-offset-2 hover:text-forest-deep"
+          >
+            https://github.com/vicky-clair/xiaorui-mknote/issues
+          </a>
+        </p>
+      </section>
+    </article>
+
+    <div class="mt-8 text-center">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-xl border border-forest-deep/15 bg-white px-5 py-2.5 text-sm font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
+      >
+        <ArrowLeft class="h-4 w-4" />
+        <span>返回小瑞实用笔记首页</span>
+      </a>
+    </div>
+  </main>
+</BaseLayout>
