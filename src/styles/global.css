@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-paper: #F7F6F1;
+  --color-paper-warm: #EFECE3;
+  --color-sage-frame: #DCE5DF;
+  --color-sage-soft: #E8EFEA;
+  --color-forest-deep: #103127;
+  --color-forest-mid: #164737;
+  --color-forest-primary: #14543F;
+  --color-forest-hover: #0E3E2E;
+  --color-ink: #16231C;
+  --color-ink-muted: #526158;
+  --color-ink-subtle: #78867E;
+  --color-gold: #E2B86B;
+  --color-mint: #59C196;
+  --color-xhs: #FF2442;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(20, 84, 63, 0.16);
+    color: #103127;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* Editorial warm gold underline matching reference 1.jpeg */
+.editorial-accent {
+  position: relative;
+  display: inline-block;
+  color: var(--color-forest-primary);
+}
+
+.editorial-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.04em;
+  height: 0.07em;
+  min-height: 3px;
+  background: linear-gradient(90deg, #E2B86B 0%, #D9A44B 100%);
+  border-radius: 999px;
+}
+
+/* Studio elevated card shadow matching reference 1.jpeg */
+.window-shadow {
+  box-shadow:
+    0 1px 2px rgba(16, 49, 39, 0.06),
+    0 12px 32px -8px rgba(16, 49, 39, 0.11),
+    0 32px 68px -20px rgba(16, 49, 39, 0.14);
+}
+
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgba(16, 49, 39, 0.04),
+    0 10px 28px -12px rgba(16, 49, 39, 0.08);
+}
+
+.pro-card-shadow {
+  box-shadow:
+    0 20px 50px -16px rgba(16, 49, 39, 0.42),
+    0 2px 6px rgba(16, 49, 39, 0.18);
+}
+
+/* Tactile paper note shadow for Hero flanking cards */
+.polaroid-shadow {
+  box-shadow:
+    0 8px 24px -6px rgba(22, 35, 28, 0.14),
+    0 2px 6px rgba(22, 35, 28, 0.06);
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-soft {
+  animation: fadeInSoft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

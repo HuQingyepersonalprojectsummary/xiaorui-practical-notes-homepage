@@ -1,0 +1,87 @@
+---
+import { ShieldCheck, Lock, HardDrive, ArrowUpRight } from 'lucide-react';
+---
+
+<section id="offline" class="scroll-mt-16 bg-forest-deep py-20 text-white sm:py-24">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
+    {/* Left Visual: Dark Laptop / Desk Showcase Frame */}
+    <div class="lg:col-span-6">
+      <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#194738] via-[#13382C] to-[#0B241C] p-4 shadow-2xl sm:p-6">
+        {/* Subtle ambient corner glow */}
+        <div
+          class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-mint/15 blur-3xl"
+          aria-hidden="true"
+        />
+
+        {/* Desktop Bezel Frame */}
+        <div class="overflow-hidden rounded-xl border border-white/15 bg-[#0C1914] p-2 shadow-xl">
+          <div class="mb-2 flex items-center justify-between px-2">
+            <div class="flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-white/25"></span>
+              <span class="h-2 w-2 rounded-full bg-white/25"></span>
+              <span class="h-2 w-2 rounded-full bg-white/25"></span>
+            </div>
+            <span class="font-mono text-[10px] tracking-wide text-white/55">
+              SQLCIPHER AES-256 · ZERO PLAINTEXT · E2EE SYNC
+            </span>
+          </div>
+          <div class="overflow-hidden rounded-lg bg-white">
+            <img
+              src="/images/showcase-clean.png"
+              alt="小瑞实用笔记本地加密与纯净离线写作界面"
+              class="block aspect-[16/10.5] w-full object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        {/* Bottom security feature pills */}
+        <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2">
+            <Lock class="mx-auto mb-1 h-4 w-4 text-mint" />
+            <div class="text-[11px] font-medium text-white/90">AES-256 整库加密</div>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2">
+            <ShieldCheck class="mx-auto mb-1 h-4 w-4 text-mint" />
+            <div class="text-[11px] font-medium text-white/90">零联网离线沙箱</div>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2">
+            <HardDrive class="mx-auto mb-1 h-4 w-4 text-mint" />
+            <div class="text-[11px] font-medium text-white/90">U 盘便携 + NAS 同步</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Right Copy: Real Security & Local-First Architecture */}
+    <div class="lg:col-span-6 lg:pl-4">
+      <h2 class="font-editorial text-3xl font-semibold leading-[1.2] text-white sm:text-4xl">
+        私密日记与小说手稿，
+        <br />
+        真正 100% 掌握在自己手里。
+      </h2>
+      <p class="mt-5 text-[15px] leading-relaxed text-[#D2E2DB]">
+        无需云账号、不怕平台停服与审查。所有正文、区域截图与附件均经 <strong class="font-semibold text-white">SQLCipher AES-256 + AES-256-GCM</strong> 双重加密落盘，磁盘零明文残留；同时支持 <strong class="font-semibold text-white">Windows Hello 生物锁</strong>、单篇独立密码、防崩溃预写日志与 U 盘便携强口令模式。
+      </p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#B2C9C0]">
+        多设备协作时可通过内置的 <strong class="font-semibold text-white">群晖 NAS (WebDAV / SMB) / 通用 WebDAV</strong> 执行端到端加密（E2EE）4 策略同步，顶部一键触发；也支持随时一键导出标准 Markdown、独立单文件 HTML 或排版精美的 A4 PDF，绝不绑架你的文字。
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-6">
+        <a
+          href="#faq"
+          class="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-mint transition-colors hover:text-white"
+        >
+          <span>查看加密架构与同步说明</span>
+          <ArrowUpRight class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+        <a
+          href="#pricing"
+          class="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/75 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+        >
+          下载 Windows 安装包 / 便携版
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
