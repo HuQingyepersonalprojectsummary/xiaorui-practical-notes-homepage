@@ -85,11 +85,13 @@ export default function Navbar() {
             <XTwitterIcon className="h-3.5 w-3.5" />
           </a>
           <a
-            href="#pricing"
+            href={SITE_CONFIG.downloads.microsoftStore}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg bg-forest-deep px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-all hover:bg-forest-primary active:scale-[0.98]"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>获取软件</span>
+            <span>Microsoft Store 下载</span>
           </a>
         </div>
 

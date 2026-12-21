@@ -179,7 +179,7 @@ export default function PricingSection() {
                   </button>
                   {tier.id === 'trial' && (
                     <p className="mt-2.5 text-center text-[11px] text-ink-subtle">
-                      Windows 10 / 11 (x64) 原生 · 支持标准安装与 U 盘便携
+                      Microsoft Store 官方发行 · Windows 10 / 11 (x64) 原生
                     </p>
                   )}
                   {tier.id === 'lifetime' && (
@@ -292,7 +292,7 @@ export default function PricingSection() {
               {selectedTier.id === 'trial' ? (
                 <div className="space-y-3">
                   <p className="text-[13.5px] leading-relaxed text-ink-muted">
-                    推荐通过 <strong className="font-semibold text-forest-deep">Microsoft Store（微软应用商店）</strong>一键安装（微软官方数字签名、自动更新，安装即享 7 天全功能免费试用）：
+                    请通过 <strong className="font-semibold text-forest-deep">Microsoft Store（微软应用商店）</strong>唯一官方渠道免费下载安装（微软官方数字签名、自动增量更新，安装即享 7 天全功能免费试用）：
                   </p>
                   <a
                     href={SITE_CONFIG.downloads.microsoftStore}
@@ -301,31 +301,11 @@ export default function PricingSection() {
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest-deep px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-forest-primary"
                   >
                     <Download className="h-4 w-4" />
-                    <span>前往 Microsoft Store 官方下载（推荐）</span>
+                    <span>前往 Microsoft Store 官方下载</span>
                     <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                   </a>
-                  <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-                    <a
-                      href={SITE_CONFIG.downloads.windows}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-xl border border-forest-deep/15 bg-white px-4 py-2.5 text-xs font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      <span>GitHub 独立版 (.exe)</span>
-                    </a>
-                    <a
-                      href={SITE_CONFIG.downloads.portableGuide}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-xl border border-forest-deep/15 bg-white px-4 py-2.5 text-xs font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      <span>U 盘便携模式说明</span>
-                    </a>
-                  </div>
                   <div className="mt-4 rounded-xl border border-forest-deep/10 bg-white p-4 text-xs text-ink-muted">
-                    想先看实操视频与排版模板？欢迎前往{' '}
+                    想先看实操演示与排版技巧？欢迎关注{' '}
                     <a
                       href={SITE_CONFIG.socials.xiaohongshu.url}
                       target="_blank"
@@ -342,14 +322,14 @@ export default function PricingSection() {
                       className="font-semibold text-ink underline underline-offset-2"
                     >
                       Twitter / X
-                    </a>{' '}
-                    查看最新演示。
+                    </a>
+                    。
                   </div>
                 </div>
               ) : (
                 <div className="space-y-3">
                   <p className="text-[13.5px] leading-relaxed text-ink-muted">
-                    选择你最方便的购买渠道，支付完成后立即获得激活码：
+                    请先通过 Microsoft Store 免费安装并试用 7 天，随后在软件内通过微软官方收银台一键开通，授权自动绑定你的微软账号：
                   </p>
                   {SITE_CONFIG.checkoutChannels.map((ch) => (
                     <a

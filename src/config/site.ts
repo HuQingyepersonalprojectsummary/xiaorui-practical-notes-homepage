@@ -45,39 +45,21 @@ export const SITE_CONFIG = {
     wechatId: 'xiaorui_notes_kf',
   },
 
-  /** 软件下载链接（Microsoft Store 官方商店主通道 + GitHub 独立安装包备用） */
+  /** 软件下载链接（唯一官方通道：Microsoft Store 微软应用商店） */
   downloads: {
     microsoftStore: 'https://apps.microsoft.com/detail/9NMZJ78TTWFV',
-    windows: 'https://github.com/vicky-clair/xiaorui-mknote/releases',
-    portableGuide: 'https://github.com/vicky-clair/xiaorui-mknote#三便携模式u-盘随身携带',
     changelog: '#capabilities',
   },
 
-  /** 购买渠道链接（优先引导 Microsoft Store 官方安全内购） */
+  /** 购买渠道链接（唯一官方渠道：Microsoft Store 应用内安全开通） */
   checkoutChannels: [
     {
       id: 'microsoft-store',
       name: 'Microsoft Store 官方应用商店',
-      badge: '官方主推 · 免费签名',
-      description: '直接从微软商店安装并开启 7 天免费试用，应用内一键开通 ¥28/年 或 ¥108 早鸟终身版',
+      badge: '唯一官方渠道 · 微软签名',
+      description: '从微软商店免费下载并开启 7 天试用，在应用右上角「... → 授权与升级」直接通过微软官方收银台开通',
       url: 'https://apps.microsoft.com/detail/9NMZJ78TTWFV',
       accent: 'emerald' as const,
-    },
-    {
-      id: 'xiaohongshu-shop',
-      name: '小红书官方主页 / 咨询',
-      badge: '教程与福利',
-      description: '关注小瑞实用笔记小红书，获取写作模板、更新动态与粉丝永久兑换码抽奖',
-      url: 'https://www.xiaohongshu.com/user/profile/your-xiaohongshu-id',
-      accent: 'red' as const,
-    },
-    {
-      id: 'github-releases',
-      name: 'GitHub 开源仓库与问题反馈',
-      badge: '反馈与便携说明',
-      description: '查看完整更新日志、隐私政策源码与 U 盘便携模式使用指南',
-      url: 'https://github.com/vicky-clair/xiaorui-mknote',
-      accent: 'slate' as const,
     },
   ],
 };
