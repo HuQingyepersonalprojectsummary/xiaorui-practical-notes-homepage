@@ -45,11 +45,11 @@ const FEATURE_TABS: FeatureTab[] = [
   },
   {
     id: 'diary-novel',
-    title: '一键今日日记日历、每日码字目标与单篇历史快照',
+    title: '今日日记日历、每日码字目标与历史快照',
     description:
-      '顶部「今日日记」自动按「日记 / YYYY-MM」归档并附月度日历蓝点索引；底部实时显示每日码字目标进度；内置 5 分钟自动加密历史快照，弹窗即可预览旧稿并安全一键回滚（恢复前自动留存备份）。',
+      '顶部「今日日记」自动按月归档并附月度日历蓝点索引；底部实时追踪每日码字目标与整本总字数；内置 5 分钟自动加密历史快照、纯内存区域截图（Ctrl+Shift+A）与桌面置顶便签，改稿与灵感收集都顺手。',
     image: '/images/showcase-outline.png',
-    badge: '今日日记日历 · 每日码字目标 · 历史快照',
+    badge: '今日日记 · 码字目标 · 快照与截屏',
     spotlight: '左上角「今日日记」入口 + 笔记本总字数统计',
     imageTransform: 'scale-[1.12] origin-top-left',
   },
@@ -68,7 +68,7 @@ export default function FeatureShowcase({ optimizedImages = {} }: FeatureShowcas
   const imgHeight = activeAsset?.height ?? 1389;
 
   return (
-    <section id="features" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="features" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
         {/* Left: Editorial Copy + Accessible Interactive Accordion */}
         <div className="lg:col-span-5">

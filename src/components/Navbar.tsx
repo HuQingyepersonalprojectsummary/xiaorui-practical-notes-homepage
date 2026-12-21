@@ -6,9 +6,8 @@ import { XiaoruiLogo } from './SocialIcons';
 const NAV_LINKS = [
   { id: 'demo', label: '实景演示', href: '#demo' },
   { id: 'features', label: '核心功能', href: '#features' },
-  { id: 'capabilities', label: '能力全景', href: '#capabilities' },
   { id: 'offline', label: '加密同步', href: '#offline' },
-  { id: 'pricing', label: '版本获取', href: '#pricing' },
+  { id: 'pricing', label: '版本定价', href: '#pricing' },
   { id: 'faq', label: '常见问题', href: '#faq' },
 ];
 

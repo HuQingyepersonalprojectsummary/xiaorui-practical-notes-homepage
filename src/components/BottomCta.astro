@@ -1,5 +1,5 @@
 ---
-import { Download, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import {
   XiaoruiLogo,
@@ -9,39 +9,21 @@ import {
 } from './SocialIcons';
 ---
 
-<section class="bg-paper-warm py-20 sm:py-24">
+<section id="community" class="scroll-mt-24 bg-paper-warm py-16 sm:py-20">
   <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
     <div class="mx-auto max-w-2xl">
-      <XiaoruiLogo className="mx-auto h-14 w-14 drop-shadow-sm" />
+      <XiaoruiLogo className="mx-auto h-12 w-12 drop-shadow-sm" />
 
-      <h2 class="font-editorial text-balance mt-6 text-3xl font-semibold text-forest-deep sm:text-4xl">
-        带走你的全部文字，即刻安心开写。
+      <h2 class="font-editorial text-balance mt-5 text-2xl font-semibold text-forest-deep sm:text-3xl">
+        关注更新动态，或直接联系作者
       </h2>
-      <p class="mx-auto mt-3.5 max-w-lg text-[15px] leading-relaxed text-ink-muted">
-        支持多选 Markdown (.md)、HTML 网页文件夹与本地数据库智能判重导入，在 AES-256 加密保护下畅享日记、笔记与长篇小说创作。
+      <p class="mx-auto mt-2.5 max-w-lg text-[14.5px] leading-relaxed text-ink-muted">
+        版本发布、护眼排版分享、使用反馈与迁移协助，欢迎通过以下渠道找到我们。
       </p>
-
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-        <a
-          href={SITE_CONFIG.downloads.microsoftStore}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-forest-primary px-6 py-3 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-forest-deep active:scale-[0.98]"
-        >
-          <Download class="h-4 w-4" aria-hidden="true" />
-          <span>前往 Microsoft Store 下载</span>
-        </a>
-        <a
-          href="#pricing"
-          class="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-forest-deep/15 bg-surface px-5 py-3 text-[14.5px] font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
-        >
-          <span>查看 ¥108 早鸟终身价</span>
-        </a>
-      </div>
     </div>
 
-    {/* Dedicated Social & Email Contact Cards (小红书 / Twitter X / B站 / 邮箱) */}
-    <div class="mt-10 grid grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
+    {/* Clean 4-Column Social & Direct Email Contact Cards */}
+    <div class="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
       <a
         href={SITE_CONFIG.socials.xiaohongshu.url}
         target="_blank"
@@ -52,7 +34,7 @@ import {
           <XiaohongshuIcon className="h-6 w-6 shrink-0 text-xhs" />
           <div class="min-w-0">
             <div class="text-[13.5px] font-semibold text-ink group-hover:text-xhs-text">
-              关注小红书
+              小红书
             </div>
             <div class="truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.xiaohongshu.handle}
@@ -76,7 +58,7 @@ import {
             <XTwitterIcon className="h-3.5 w-3.5" />
           </span>
           <div class="min-w-0">
-            <div class="text-[13.5px] font-semibold text-ink">关注 Twitter / X</div>
+            <div class="text-[13.5px] font-semibold text-ink">Twitter / X</div>
             <div class="truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.twitter.handle}
             </div>
@@ -100,7 +82,7 @@ import {
           </span>
           <div class="min-w-0">
             <div class="text-[13.5px] font-semibold text-ink group-hover:text-forest-primary">
-              B站视频演示
+              B站演示
             </div>
             <div class="truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.bilibili.handle}
@@ -123,7 +105,7 @@ import {
           </span>
           <div class="min-w-0">
             <div class="text-[13.5px] font-semibold text-ink group-hover:text-forest-primary">
-              发邮件联系作者
+              发邮件联系
             </div>
             <div class="truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.email}

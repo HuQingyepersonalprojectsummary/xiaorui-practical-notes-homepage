@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection.astro';
 import FeatureShowcase from '../components/FeatureShowcase';
-import CapabilitiesGrid from '../components/CapabilitiesGrid.astro';
 import OfflinePrivacyBand from '../components/OfflinePrivacyBand.astro';
 import PricingSection from '../components/PricingSection';
 import FaqSection from '../components/FaqSection';
@@ -15,7 +14,6 @@ import showcaseOutlineImg from '../assets/images/showcase-outline.png';
 import showcaseSplitImg from '../assets/images/showcase-split.png';
 import showcaseCleanImg from '../assets/images/showcase-clean.png';
 
-// Pre-optimize all 3 product screenshots to crisp WebP via astro:assets (zero CLS + smaller bundle)
 const [outlineOpt, splitOpt, cleanOpt] = await Promise.all([
   getImage({ src: showcaseOutlineImg, format: 'webp', quality: 86 }),
   getImage({ src: showcaseSplitImg, format: 'webp', quality: 86 }),
@@ -46,7 +44,6 @@ const optimizedImages = {
   <main id="main-content">
     <HeroSection optimizedImages={optimizedImages} />
     <FeatureShowcase client:visible optimizedImages={optimizedImages} />
-    <CapabilitiesGrid />
     <OfflinePrivacyBand />
     <PricingSection client:visible />
     <FaqSection client:visible />

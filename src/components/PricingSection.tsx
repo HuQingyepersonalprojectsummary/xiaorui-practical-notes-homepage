@@ -101,7 +101,7 @@ export default function PricingSection() {
   };
 
   return (
-    <section id="pricing" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="pricing" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
@@ -109,39 +109,33 @@ export default function PricingSection() {
             简单透明定价，先试 7 天再决定
           </h2>
           <p className="mt-3.5 text-[15px] leading-relaxed text-ink-muted">
-            下载即可享受 <strong className="font-semibold text-forest-deep">7 天全功能免费试用</strong>。试用满意后，可选择超轻量的 <strong className="font-semibold text-forest-deep">¥28 / 年订阅</strong>，或趁早鸟期以 <strong className="font-semibold text-forest-deep">¥108 一次买断终身使用</strong>。
+            下载即享 <strong className="font-semibold text-forest-deep">7 天全功能免费试用</strong>。满意后可选 <strong className="font-semibold text-forest-deep">¥28 / 年订阅</strong>，或趁早鸟期 <strong className="font-semibold text-forest-deep">¥108 一次买断终身使用</strong>（原价 ¥168）。
           </p>
 
-          {/* Early-Bird Highlight Pill */}
-          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/45 bg-gold/15 px-4 py-1.5 text-xs font-semibold text-forest-deep">
-            <Sparkles className="h-3.5 w-3.5 text-forest-primary" aria-hidden="true" />
-            <span>限时早鸟优惠：终身买断价 ¥108（原价 ¥168）· 一次买断永久使用，无续费焦虑</span>
-          </div>
-        </div>
-
-        {/* Store Compliance & Trust Strip before Pricing Cards */}
-        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-2.5 rounded-2xl border border-forest-deep/10 bg-surface/85 p-3.5 text-xs text-ink-muted shadow-2xs sm:grid-cols-3">
-          <div className="flex items-center justify-center gap-2 rounded-xl bg-paper/70 px-3 py-2">
-            <BadgeCheck className="h-4 w-4 shrink-0 text-forest-primary" aria-hidden="true" />
-            <span className="font-medium text-ink">微软商店官方数字签名</span>
-          </div>
-          <div className="flex items-center justify-center gap-2 rounded-xl bg-paper/70 px-3 py-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-forest-primary" aria-hidden="true" />
-            <a
-              href="/privacy"
-              className="font-medium text-ink underline decoration-forest-primary/35 underline-offset-2 transition-colors hover:text-forest-primary"
-            >
-              零账号零遥测 · 隐私政策公开
-            </a>
-          </div>
-          <div className="flex items-center justify-center gap-2 rounded-xl bg-paper/70 px-3 py-2">
-            <HardDrive className="h-4 w-4 shrink-0 text-forest-primary" aria-hidden="true" />
-            <span className="font-medium text-ink">到期绝不锁数据 · 随时导出</span>
+          {/* Compact Single-Line Trust Caption */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-ink-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <BadgeCheck className="h-3.5 w-3.5 text-forest-primary" aria-hidden="true" />
+              微软商店官方签名
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-forest-primary" aria-hidden="true" />
+              <a
+                href="/privacy"
+                className="underline decoration-forest-primary/35 underline-offset-2 transition-colors hover:text-forest-primary"
+              >
+                零账号零遥测
+              </a>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <HardDrive className="h-3.5 w-3.5 text-forest-primary" aria-hidden="true" />
+              到期绝不锁数据
+            </span>
           </div>
         </div>
 
         {/* 3-Column Pricing Grid */}
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-7">
+        <div className="mt-9 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-7">
           {PRICING_TIERS.map((tier) => {
             const isHighlighted = Boolean(tier.highlighted);
 
