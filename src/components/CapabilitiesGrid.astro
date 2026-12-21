@@ -19,14 +19,14 @@ const ICON_MAP = {
 } as const;
 ---
 
-<section id="capabilities" class="scroll-mt-20 border-t border-forest-deep/8 bg-paper-warm/55 py-20 sm:py-24">
+<section id="capabilities" class="scroll-mt-24 border-t border-forest-deep/8 bg-paper-warm/55 py-20 sm:py-24">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="mx-auto max-w-2xl text-center">
-      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-forest-deep/10 bg-white/85 px-3 py-1 text-xs font-medium text-forest-primary">
-        <span class="h-1.5 w-1.5 rounded-full bg-forest-primary"></span>
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-forest-deep/10 bg-surface/90 px-3.5 py-1 text-xs font-medium text-forest-primary">
+        <span class="h-1.5 w-1.5 rounded-full bg-forest-primary" aria-hidden="true"></span>
         <span>为深度写作者打磨的每一个细节</span>
       </div>
-      <h2 class="font-editorial text-3xl font-semibold leading-[1.2] text-forest-deep sm:text-4xl">
+      <h2 class="font-editorial text-balance text-3xl font-semibold leading-[1.2] text-forest-deep sm:text-4xl">
         从私密日记到百万字长篇，
         <br class="hidden sm:inline" />
         全链路一站式覆盖。
@@ -40,13 +40,13 @@ const ICON_MAP = {
       {CAPABILITY_ITEMS.map((item) => {
         const Icon = ICON_MAP[item.id as keyof typeof ICON_MAP] ?? Sparkles;
         return (
-          <article class="card-shadow group flex flex-col justify-between rounded-2xl border border-forest-deep/10 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-forest-primary/30">
+          <article class="card-shadow group flex flex-col justify-between rounded-2xl border border-forest-deep/10 bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-forest-primary/30">
             <div>
               <div class="flex items-center justify-between gap-3">
                 <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sage-soft text-forest-primary transition-colors group-hover:bg-forest-deep group-hover:text-mint">
-                  <Icon class="h-5 w-5" />
+                  <Icon class="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span class="rounded-full border border-forest-deep/10 bg-paper px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                <span class="rounded-full border border-forest-deep/10 bg-paper px-2.5 py-0.5 text-xs font-medium text-ink-muted">
                   {item.category}
                 </span>
               </div>
@@ -61,7 +61,7 @@ const ICON_MAP = {
 
             <div class="mt-5 flex flex-wrap gap-1.5 border-t border-forest-deep/8 pt-4">
               {item.tags.map((tag) => (
-                <span class="rounded-md bg-sage-soft/80 px-2 py-0.5 text-[11px] font-medium text-forest-deep">
+                <span class="rounded-md bg-sage-soft/80 px-2.5 py-0.5 text-xs font-medium text-forest-deep">
                   {tag}
                 </span>
               ))}

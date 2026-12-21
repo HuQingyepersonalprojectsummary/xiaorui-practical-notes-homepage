@@ -11,11 +11,11 @@ import {
 
 <section class="bg-paper-warm py-20 sm:py-24">
   <div class="mx-auto max-w-3xl px-5 text-center sm:px-8">
-    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-forest-deep/10">
+    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-surface shadow-sm ring-1 ring-forest-deep/10">
       <XiaoruiLogo className="h-8 w-8" />
     </div>
 
-    <h2 class="font-editorial mt-6 text-3xl font-semibold text-forest-deep sm:text-4xl">
+    <h2 class="font-editorial text-balance mt-6 text-3xl font-semibold text-forest-deep sm:text-4xl">
       带走你的全部文字，即刻安心开写。
     </h2>
     <p class="mx-auto mt-3.5 max-w-lg text-[15px] leading-relaxed text-ink-muted">
@@ -27,14 +27,14 @@ import {
         href={SITE_CONFIG.downloads.microsoftStore}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-xl bg-forest-primary px-6 py-3 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-forest-deep active:scale-[0.98]"
+        class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-forest-primary px-6 py-3 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-forest-deep active:scale-[0.98]"
       >
-        <Download class="h-4 w-4" />
+        <Download class="h-4 w-4" aria-hidden="true" />
         <span>前往 Microsoft Store 下载</span>
       </a>
       <a
         href="#pricing"
-        class="inline-flex items-center gap-1.5 rounded-xl border border-forest-deep/15 bg-white px-5 py-3 text-[14.5px] font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
+        class="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-forest-deep/15 bg-surface px-5 py-3 text-[14.5px] font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
       >
         <span>查看 ¥108 早鸟终身价</span>
       </a>
@@ -46,62 +46,71 @@ import {
         href={SITE_CONFIG.socials.xiaohongshu.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex items-center justify-between rounded-xl border border-forest-deep/10 bg-white/85 px-4 py-3.5 transition-all hover:border-xhs/40 hover:bg-white hover:shadow-sm"
+        class="group flex min-h-16 items-center justify-between rounded-xl border border-forest-deep/10 bg-surface/90 px-4 py-3.5 transition-all hover:border-xhs/40 hover:bg-surface hover:shadow-sm"
       >
         <div class="flex items-center gap-3">
           <XiaohongshuIcon className="h-6 w-6 shrink-0 text-xhs" />
           <div>
-            <div class="text-[13px] font-semibold text-ink group-hover:text-xhs">
+            <div class="text-[13.5px] font-semibold text-ink group-hover:text-xhs-text">
               关注小红书
             </div>
-            <div class="text-[11px] text-ink-subtle">
+            <div class="text-xs text-ink-subtle">
               {SITE_CONFIG.socials.xiaohongshu.handle}
             </div>
           </div>
         </div>
-        <ArrowUpRight class="h-4 w-4 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-xhs" />
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-xhs-text"
+          aria-hidden="true"
+        />
       </a>
 
       <a
         href={SITE_CONFIG.socials.twitter.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex items-center justify-between rounded-xl border border-forest-deep/10 bg-white/85 px-4 py-3.5 transition-all hover:border-forest-deep/35 hover:bg-white hover:shadow-sm"
+        class="group flex min-h-16 items-center justify-between rounded-xl border border-forest-deep/10 bg-surface/90 px-4 py-3.5 transition-all hover:border-forest-deep/35 hover:bg-surface hover:shadow-sm"
       >
         <div class="flex items-center gap-3">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ink text-white">
             <XTwitterIcon className="h-3.5 w-3.5" />
           </span>
           <div>
-            <div class="text-[13px] font-semibold text-ink">关注 Twitter / X</div>
-            <div class="text-[11px] text-ink-subtle">
+            <div class="text-[13.5px] font-semibold text-ink">关注 Twitter / X</div>
+            <div class="text-xs text-ink-subtle">
               {SITE_CONFIG.socials.twitter.handle}
             </div>
           </div>
         </div>
-        <ArrowUpRight class="h-4 w-4 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+          aria-hidden="true"
+        />
       </a>
 
       <a
         href={SITE_CONFIG.socials.bilibili.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex items-center justify-between rounded-xl border border-forest-deep/10 bg-white/85 px-4 py-3.5 transition-all hover:border-forest-primary/40 hover:bg-white hover:shadow-sm"
+        class="group flex min-h-16 items-center justify-between rounded-xl border border-forest-deep/10 bg-surface/90 px-4 py-3.5 transition-all hover:border-forest-primary/40 hover:bg-surface hover:shadow-sm"
       >
         <div class="flex items-center gap-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#00AEEC]/12 text-[#00AEEC]">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-bilibili/12 text-bilibili-text">
             <BilibiliIcon className="h-4 w-4" />
           </span>
           <div>
-            <div class="text-[13px] font-semibold text-ink group-hover:text-forest-primary">
+            <div class="text-[13.5px] font-semibold text-ink group-hover:text-forest-primary">
               B站视频演示
             </div>
-            <div class="text-[11px] text-ink-subtle">
+            <div class="text-xs text-ink-subtle">
               {SITE_CONFIG.socials.bilibili.handle}
             </div>
           </div>
         </div>
-        <ArrowUpRight class="h-4 w-4 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest-primary" />
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest-primary"
+          aria-hidden="true"
+        />
       </a>
     </div>
   </div>

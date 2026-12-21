@@ -48,8 +48,16 @@ export const SITE_CONFIG = {
   /** 软件下载链接（唯一官方通道：Microsoft Store 微软应用商店） */
   downloads: {
     microsoftStore: 'https://apps.microsoft.com/detail/9NMZJ78TTWFV',
+    releases: 'https://github.com/vicky-clair/xiaorui-mknote/releases',
     changelog: '#capabilities',
   },
+
+  /**
+   * 邮件订阅后端接口（可选）
+   * 留空时页脚将展示「小红书 / GitHub Releases / X」真实更新关注入口，避免空收邮箱；
+   * 如接入 Formspree、Cloudflare Worker 等接口，填入 POST URL 即可自动切换为邮件订阅表单。
+   */
+  newsletterEndpoint: '',
 
   /** 购买渠道链接（唯一官方渠道：Microsoft Store 应用内安全开通） */
   checkoutChannels: [

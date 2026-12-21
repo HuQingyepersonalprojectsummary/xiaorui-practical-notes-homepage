@@ -3,27 +3,63 @@
 @theme {
   --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Mono", monospace;
 
+  /* Light Surfaces */
   --color-paper: #F7F6F1;
   --color-paper-warm: #EFECE3;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #FAFAF7;
+  --color-surface-chrome: #F4F4F0;
+  --color-surface-hover: #F3F2EC;
+
+  /* Sage Showcase Frame */
   --color-sage-frame: #DCE5DF;
+  --color-sage-frame-start: #DAE4DE;
+  --color-sage-frame-mid: #E3ECE6;
+  --color-sage-frame-end: #D2DFD7;
   --color-sage-soft: #E8EFEA;
+
+  /* Forest Brand & Dark Band */
   --color-forest-deep: #103127;
   --color-forest-mid: #164737;
   --color-forest-primary: #14543F;
   --color-forest-hover: #0E3E2E;
+  --color-forest-card-start: #194738;
+  --color-forest-card-mid: #13382C;
+  --color-forest-card-end: #0B241C;
+  --color-forest-bezel: #0C1914;
+  --color-forest-ink: #D2E2DB;
+  --color-forest-ink-muted: #B2C9C0;
+
+  /* Ink & Accessible Text (WCAG AA >= 4.5:1 on light surfaces) */
   --color-ink: #16231C;
-  --color-ink-muted: #526158;
-  --color-ink-subtle: #78867E;
+  --color-ink-muted: #4A5950;
+  --color-ink-subtle: #5C6B63;
+
+  /* Accents & Brand Social Colors */
   --color-gold: #E2B86B;
+  --color-gold-deep: #D9A44B;
   --color-mint: #59C196;
   --color-xhs: #FF2442;
+  --color-xhs-text: #C8142E;
+  --color-bilibili: #00AEEC;
+  --color-bilibili-text: #0077A8;
+
+  /* Decorative Tactile Paper Props */
+  --color-tape-warm: #DFC9A4;
+  --color-tape-sage: #B8D0C0;
+  --color-diary-pink: #FDECEF;
+  --color-note-cream: #F4F1DC;
+
+  /* Focus Ring */
+  --color-ring: #14543F;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -39,8 +75,42 @@
 
   ::selection {
     background-color: rgba(20, 84, 63, 0.16);
-    color: #103127;
+    color: var(--color-forest-deep);
   }
+
+  /* Consistent WCAG 2.2 keyboard focus ring across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .dark-surface a:focus-visible,
+  .dark-surface button:focus-visible {
+    outline-color: var(--color-mint);
+  }
+}
+
+/* Skip-to-content accessibility link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 60;
+  border-radius: 0.625rem;
+  background-color: var(--color-forest-deep);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px -5px rgba(16, 49, 39, 0.35);
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }
 
 .font-editorial {
@@ -63,11 +133,11 @@
   bottom: 0.04em;
   height: 0.07em;
   min-height: 3px;
-  background: linear-gradient(90deg, #E2B86B 0%, #D9A44B 100%);
+  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-deep) 100%);
   border-radius: 999px;
 }
 
-/* Studio elevated card shadow matching reference 1.jpeg */
+/* Studio elevated card shadows */
 .window-shadow {
   box-shadow:
     0 1px 2px rgba(16, 49, 39, 0.06),
@@ -106,5 +176,20 @@
 }
 
 .animate-fade-soft {
-  animation: fadeInSoft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInSoft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect OS reduced-motion preferences (WCAG 2.1 / ui-ux-pro-max) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
