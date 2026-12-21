@@ -6,28 +6,15 @@ interface IconProps {
 
 export function XiaoruiLogo({ className = 'w-7 h-7' }: IconProps) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+    <img
+      src="/app-icon.png"
+      alt=""
+      width={256}
+      height={256}
+      decoding="async"
+      className={`object-contain select-none ${className}`}
       aria-hidden="true"
-    >
-      <rect width="32" height="32" rx="8" fill="#103127" />
-      <path
-        d="M9.5 9.5h8.2a3.3 3.3 0 0 1 3.3 3.3v10.2a.5.5 0 0 1-.8.4l-2.7-2H9.5a1 1 0 0 1-1-1v-9.9a1 1 0 0 1 1-1Z"
-        stroke="#F7F6F1"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 13.5h5.5M12 17h4"
-        stroke="#E2B86B"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      <circle cx="22.5" cy="10.5" r="2" fill="#59C196" />
-    </svg>
+    />
   );
 }
 

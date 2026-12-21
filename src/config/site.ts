@@ -41,8 +41,17 @@ export const SITE_CONFIG = {
       url: 'https://space.bilibili.com/your-bilibili-uid',
       description: '视频上手教程、小说写作与 NAS 同步实战演示',
     },
-    email: 'support@xiaoruinotes.com',
+    email: 'cmhujunrui@126.com',
     wechatId: 'xiaorui_notes_kf',
+  },
+
+  /** 生成拉起系统邮箱客户端的 mailto 链接 */
+  getMailtoHref(
+    subject = '【小瑞实用笔记】使用咨询与建议反馈',
+    body = '你好小瑞，关于「小瑞实用笔记」我想咨询：\n\n'
+  ) {
+    const params = new URLSearchParams({ subject, body });
+    return `mailto:cmhujunrui@126.com?${params.toString().replace(/\+/g, '%20')}`;
   },
 
   /** 软件下载链接（唯一官方通道：Microsoft Store 微软应用商店） */

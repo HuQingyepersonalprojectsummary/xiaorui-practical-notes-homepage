@@ -1,5 +1,5 @@
 ---
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import {
   XiaoruiLogo,
@@ -65,6 +65,15 @@ import NewsletterForm from './NewsletterForm';
             class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-forest-deep/12 bg-surface text-ink-muted transition-all hover:border-forest-deep/35 hover:text-bilibili-text"
           >
             <BilibiliIcon className="h-4 w-4" />
+          </a>
+          <a
+            href={SITE_CONFIG.getMailtoHref()}
+            title={`发送邮件至 ${SITE_CONFIG.socials.email}`}
+            aria-label={`发邮件给作者 ${SITE_CONFIG.socials.email}`}
+            class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-forest-deep/12 bg-surface px-3 py-2 text-xs font-medium text-ink transition-all hover:border-forest-primary/45 hover:text-forest-primary"
+          >
+            <Mail class="h-3.5 w-3.5 text-forest-primary" aria-hidden="true" />
+            <span>发邮件</span>
           </a>
         </div>
 
@@ -159,10 +168,11 @@ import NewsletterForm from './NewsletterForm';
             <li><a href="/#pricing" class="hover:text-forest-primary">¥108 早鸟终身买断</a></li>
             <li>
               <a
-                href={`mailto:${SITE_CONFIG.socials.email}`}
+                href={SITE_CONFIG.getMailtoHref()}
                 class="hover:text-forest-primary"
+                title={SITE_CONFIG.socials.email}
               >
-                邮件联系作者
+                发邮件联系（{SITE_CONFIG.socials.email}）
               </a>
             </li>
           </ul>

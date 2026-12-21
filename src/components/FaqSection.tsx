@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Minus, ArrowUpRight } from 'lucide-react';
+import { Plus, Minus, ArrowUpRight, Mail } from 'lucide-react';
 import { FAQ_ITEMS, SITE_CONFIG } from '../config/site';
 import { XiaohongshuIcon, XTwitterIcon } from './SocialIcons';
 
@@ -40,6 +40,17 @@ export default function FaqSection() {
               >
                 <XTwitterIcon className="h-3.5 w-3.5 text-ink" />
                 <span>在 Twitter / X 关注互动</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href={SITE_CONFIG.getMailtoHref()}
+                className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-forest-deep"
+              >
+                <Mail className="h-4 w-4 text-forest-primary" aria-hidden="true" />
+                <span>发邮件联系：{SITE_CONFIG.socials.email}</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"

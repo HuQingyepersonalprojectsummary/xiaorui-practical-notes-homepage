@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
-import { XiaoruiLogo, XiaohongshuIcon, XTwitterIcon } from './SocialIcons';
+import { XiaoruiLogo } from './SocialIcons';
 
 const NAV_LINKS = [
   { id: 'demo', label: '实景演示', href: '#demo' },
@@ -87,8 +87,8 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* Center Nav — expands at lg (1024px) to prevent 768px-1024px tablet crowding */}
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="主导航">
+        {/* Center Nav — clean spacing on desktop */}
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="主导航">
           {NAV_LINKS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -114,28 +114,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Actions & Social Links */}
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
-          <a
-            href={SITE_CONFIG.socials.xiaohongshu.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`关注小红书 ${SITE_CONFIG.socials.xiaohongshu.handle}`}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-forest-deep/12 bg-surface/80 px-3 py-1.5 text-xs font-medium text-ink-muted transition-all hover:border-xhs/40 hover:bg-xhs/5 hover:text-xhs-text"
-          >
-            <XiaohongshuIcon className="h-3.5 w-3.5 text-xhs" />
-            <span>小红书</span>
-          </a>
-          <a
-            href={SITE_CONFIG.socials.twitter.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`关注 Twitter / X ${SITE_CONFIG.socials.twitter.handle}`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-forest-deep/12 bg-surface/80 text-ink-muted transition-all hover:border-forest-deep/30 hover:bg-surface hover:text-ink"
-            aria-label="Twitter / X"
-          >
-            <XTwitterIcon className="h-3.5 w-3.5" />
-          </a>
+        {/* Right Primary CTA only (social links live in lower sections & footer) */}
+        <div className="hidden shrink-0 items-center lg:flex">
           <a
             href={SITE_CONFIG.downloads.microsoftStore}
             target="_blank"
@@ -202,34 +182,16 @@ export default function Navbar() {
               );
             })}
           </nav>
-          <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-forest-deep/10 pt-4">
-            <a
-              href={SITE_CONFIG.socials.xiaohongshu.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-xhs/25 bg-xhs/5 px-3.5 py-2 text-xs font-semibold text-xhs-text"
-            >
-              <XiaohongshuIcon className="h-4 w-4 text-xhs" />
-              <span>小红书主页</span>
-            </a>
-            <a
-              href={SITE_CONFIG.socials.twitter.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-forest-deep/15 bg-surface px-3.5 py-2 text-xs font-semibold text-ink"
-            >
-              <XTwitterIcon className="h-3.5 w-3.5" />
-              <span>Twitter / X</span>
-            </a>
+          <div className="mt-4 border-t border-forest-deep/10 pt-4">
             <a
               href={SITE_CONFIG.downloads.microsoftStore}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-forest-deep px-4 py-2 text-xs font-semibold text-white"
+              className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-forest-deep px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-primary"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>免费试用 7 天</span>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>前往 Microsoft Store 免费试用 7 天</span>
             </a>
           </div>
         </div>

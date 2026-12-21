@@ -132,7 +132,14 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
       <section class="space-y-2 text-[14.5px] leading-relaxed text-ink-muted">
         <h3 class="text-base font-semibold text-forest-deep">5. 联系我们</h3>
         <p>
-          如您对本隐私政策或数据安全有任何疑问或建议，请通过 GitHub Issues 联系开发者：
+          如您对本隐私政策或数据安全有任何疑问或建议，请直接发送邮件至{' '}
+          <a
+            href={SITE_CONFIG.getMailtoHref('【小瑞实用笔记】隐私与安全咨询')}
+            class="font-medium text-forest-primary underline underline-offset-2 hover:text-forest-deep"
+          >
+            {SITE_CONFIG.socials.email}
+          </a>{' '}
+          或通过 GitHub Issues 联系开发者：
           <a
             href="https://github.com/vicky-clair/xiaorui-mknote/issues"
             target="_blank"
@@ -189,7 +196,14 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
       <section class="space-y-2 text-[14.5px] leading-relaxed text-ink-muted">
         <h3 class="text-base font-semibold text-forest-deep">4. Contact Information</h3>
         <p>
-          Questions or security inquiries may be submitted via GitHub Issues:
+          Questions or security inquiries may be sent via email to{' '}
+          <a
+            href={SITE_CONFIG.getMailtoHref('XiaoRui Practical Notes - Privacy Inquiry')}
+            class="font-medium text-forest-primary underline underline-offset-2 hover:text-forest-deep"
+          >
+            {SITE_CONFIG.socials.email}
+          </a>{' '}
+          or submitted via GitHub Issues:
           <a
             href="https://github.com/vicky-clair/xiaorui-mknote/issues"
             target="_blank"

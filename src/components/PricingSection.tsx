@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   HardDrive,
   BadgeCheck,
+  Mail,
 } from 'lucide-react';
 import { PRICING_TIERS, SITE_CONFIG, type PricingTier } from '../config/site';
 
@@ -473,35 +474,55 @@ export default function PricingSection() {
                     </a>
                   ))}
 
-                  {/* Clarified Support / Group Contact Option with Clipboard Fallback */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-forest-deep/20 bg-paper-warm/70 px-4 py-3 text-xs">
-                    <div>
-                      <span className="font-semibold text-forest-deep">
-                        售前答疑 / 迁移协助 / 交流群：
-                      </span>
-                      <span className="ml-1 font-mono text-ink-muted">
-                        {SITE_CONFIG.socials.wechatId}
-                      </span>
+                  {/* Clarified Support / Group Contact Option with Clipboard Fallback & Direct Mailto */}
+                  <div className="space-y-2.5 rounded-xl border border-dashed border-forest-deep/20 bg-paper-warm/70 px-4 py-3 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="font-semibold text-forest-deep">
+                          售前答疑 / 迁移协助 / 交流群：
+                        </span>
+                        <span className="ml-1 font-mono text-ink-muted">
+                          {SITE_CONFIG.socials.wechatId}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleCopyWechat}
+                        className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 font-semibold text-forest-deep shadow-xs transition-colors hover:bg-sage-soft"
+                      >
+                        {copyStatus === 'copied' ? (
+                          <>
+                            <CheckCheck className="h-3.5 w-3.5 text-forest-primary" aria-hidden="true" />
+                            <span>已复制</span>
+                          </>
+                        ) : copyStatus === 'error' ? (
+                          <span className="text-xhs-text">请手动选中复制</span>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>复制微信号</span>
+                          </>
+                        )}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleCopyWechat}
-                      className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 font-semibold text-forest-deep shadow-xs transition-colors hover:bg-sage-soft"
-                    >
-                      {copyStatus === 'copied' ? (
-                        <>
-                          <CheckCheck className="h-3.5 w-3.5 text-forest-primary" aria-hidden="true" />
-                          <span>已复制</span>
-                        </>
-                      ) : copyStatus === 'error' ? (
-                        <span className="text-xhs-text">请手动选中复制</span>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>复制微信号</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-forest-deep/10 pt-2.5">
+                      <div>
+                        <span className="font-semibold text-forest-deep">作者邮箱：</span>
+                        <span className="ml-1 font-mono text-ink-muted">
+                          {SITE_CONFIG.socials.email}
+                        </span>
+                      </div>
+                      <a
+                        href={SITE_CONFIG.getMailtoHref(
+                          `【小瑞实用笔记】${selectedTier.name}咨询`,
+                          `你好小瑞，我想咨询「${selectedTier.name}」相关问题：\n\n`
+                        )}
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-forest-primary px-3 py-1.5 font-semibold text-white shadow-xs transition-colors hover:bg-forest-deep"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>拉起邮箱发信</span>
+                      </a>
+                    </div>
                     <span className="sr-only" aria-live="polite">
                       {copyStatus === 'copied'
                         ? '微信号已复制到剪贴板'
