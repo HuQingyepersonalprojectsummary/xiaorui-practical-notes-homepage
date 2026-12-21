@@ -195,7 +195,16 @@ export default function PricingSection() {
 
         {/* Bottom Caption & Expandable Licensing Accordion */}
         <p className="mt-6 text-center text-xs text-ink-subtle">
-          即将上架 Microsoft Store（微软应用商店）· 支持商店内购与多渠道便捷获取
+          已正式上架{' '}
+          <a
+            href={SITE_CONFIG.downloads.microsoftStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-forest-primary underline underline-offset-2 hover:text-forest-deep"
+          >
+            Microsoft Store（微软应用商店）
+          </a>{' '}
+          · 官方数字签名零拦截，支持全球 240 个市场与自动增量更新
         </p>
 
         <div className="mx-auto mt-6 max-w-3xl border-t border-b border-forest-deep/12">
@@ -283,25 +292,35 @@ export default function PricingSection() {
               {selectedTier.id === 'trial' ? (
                 <div className="space-y-3">
                   <p className="text-[13.5px] leading-relaxed text-ink-muted">
-                    下载 <strong className="font-semibold text-forest-deep">Windows 10 / 11 (x64)</strong> 自包含安装程序（无需额外安装运行库），也支持在程序目录放入 <code className="rounded bg-sage-soft px-1.5 py-0.5 font-mono text-xs text-forest-deep">portable.flag</code> 秒变 U 盘便携版：
+                    推荐通过 <strong className="font-semibold text-forest-deep">Microsoft Store（微软应用商店）</strong>一键安装（微软官方数字签名、自动更新，安装即享 7 天全功能免费试用）：
                   </p>
+                  <a
+                    href={SITE_CONFIG.downloads.microsoftStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-forest-deep px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-forest-primary"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>前往 Microsoft Store 官方下载（推荐）</span>
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                  </a>
                   <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
                     <a
                       href={SITE_CONFIG.downloads.windows}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-xl bg-forest-deep px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-primary"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-forest-deep/15 bg-white px-4 py-2.5 text-xs font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
                     >
-                      <Download className="h-4 w-4" />
-                      <span>Windows 安装版 (.exe)</span>
+                      <Download className="h-3.5 w-3.5" />
+                      <span>GitHub 独立版 (.exe)</span>
                     </a>
                     <a
                       href={SITE_CONFIG.downloads.portableGuide}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-xl border border-forest-deep/15 bg-white px-4 py-3 text-sm font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-forest-deep/15 bg-white px-4 py-2.5 text-xs font-semibold text-forest-deep transition-colors hover:bg-sage-soft"
                     >
-                      <ExternalLink className="h-4 w-4" />
+                      <ExternalLink className="h-3.5 w-3.5" />
                       <span>U 盘便携模式说明</span>
                     </a>
                   </div>
