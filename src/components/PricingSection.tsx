@@ -38,7 +38,7 @@ export default function PricingSection() {
             简单透明定价，先试 7 天再决定
           </h2>
           <p className="mt-3.5 text-[15px] leading-relaxed text-ink-muted">
-            下载即可享受 <strong className="font-semibold text-forest-deep">7 天全功能免费试用</strong>。试用满意后，可选择超轻量的 <strong className="font-semibold text-forest-deep">¥18 / 年订阅</strong>，或趁早鸟期以 <strong className="font-semibold text-forest-deep">¥108 一次买断终身使用</strong>。
+            下载即可享受 <strong className="font-semibold text-forest-deep">7 天全功能免费试用</strong>。试用满意后，可选择超轻量的 <strong className="font-semibold text-forest-deep">¥28 / 年订阅</strong>，或趁早鸟期以 <strong className="font-semibold text-forest-deep">¥108 一次买断终身使用</strong>。
           </p>
 
           {/* Early-Bird Highlight Pill */}

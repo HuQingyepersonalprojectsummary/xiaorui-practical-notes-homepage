@@ -220,10 +220,10 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'annual',
     name: '年度订阅版',
     badge: '轻量之选',
-    price: 18,
+    price: 28,
     unit: '/ 年',
-    priceNote: '折合仅 ¥1.5 / 月 · 含全年功能迭代更新',
-    modalTag: '年度订阅 · ¥18 / 年',
+    priceNote: '折合仅 ¥2.3 / 月 · 含全年功能迭代更新',
+    modalTag: '年度订阅 · ¥28 / 年',
     summary: '超轻门槛，全年畅享完整本地加密知识库、长篇写作与私有云同步。',
     features: [
       '完整解锁全部日记、知识笔记与长篇小说创作核心功能',
@@ -232,7 +232,7 @@ export const PRICING_TIERS: PricingTier[] = [
       '单篇独立加密、U 盘便携强口令、历史快照与纯内存区域截图',
       '订期内畅享全年功能更新，到期后数据仍 100% 可查阅与导出',
     ],
-    ctaText: '选择 ¥18 / 年订阅',
+    ctaText: '选择 ¥28 / 年订阅',
   },
   {
     id: 'lifetime',
