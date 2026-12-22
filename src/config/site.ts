@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   releaseDate: '2026',
   platform: 'Windows 10 / 11 (x64) · 原生 WinUI 3',
 
-  /** 官方社交媒体与宣传号链接 */
+  /** 官方社交媒体链接 */
   socials: {
     xiaohongshu: {
       name: '小红书',
@@ -24,13 +24,13 @@ export const SITE_CONFIG = {
       description: '软件更新日志、护眼排版与写作技巧分享',
     },
     bilibili: {
-      name: 'B站宣传号',
+      name: 'B站',
       handle: '视频演示与上手教程',
       url: 'https://space.bilibili.com/1522750716',
       description: '视频上手教程、小说写作与 NAS 同步实战演示',
     },
     weibo: {
-      name: '微博宣传号',
+      name: '微博',
       handle: '版本快讯与日常互动',
       url: 'https://weibo.com/u/1465038293',
       description: '版本发布快讯、更新公告与作者互动',

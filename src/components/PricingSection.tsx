@@ -417,7 +417,7 @@ export default function PricingSection() {
                       rel="noopener noreferrer"
                       className="font-semibold text-bilibili-text underline underline-offset-2"
                     >
-                      B站宣传号
+                      B站
                     </a>{' '}
                     或{' '}
                     <a
@@ -426,7 +426,7 @@ export default function PricingSection() {
                       rel="noopener noreferrer"
                       className="font-semibold text-weibo-text underline underline-offset-2"
                     >
-                      微博宣传号
+                      微博
                     </a>
                     。
                   </div>
