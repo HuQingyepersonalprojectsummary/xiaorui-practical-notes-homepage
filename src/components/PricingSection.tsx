@@ -408,16 +408,25 @@ export default function PricingSection() {
                       rel="noopener noreferrer"
                       className="font-semibold text-xhs-text underline underline-offset-2"
                     >
-                      小红书 {SITE_CONFIG.socials.xiaohongshu.handle}
+                      小红书
+                    </a>
+                    、
+                    <a
+                      href={SITE_CONFIG.socials.bilibili.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-bilibili-text underline underline-offset-2"
+                    >
+                      B站宣传号
                     </a>{' '}
                     或{' '}
                     <a
-                      href={SITE_CONFIG.socials.twitter.url}
+                      href={SITE_CONFIG.socials.weibo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-ink underline underline-offset-2"
+                      className="font-semibold text-weibo-text underline underline-offset-2"
                     >
-                      Twitter / X
+                      微博宣传号
                     </a>
                     。
                   </div>

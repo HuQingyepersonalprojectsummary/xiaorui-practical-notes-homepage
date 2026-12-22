@@ -4,8 +4,8 @@ import { SITE_CONFIG } from '../config/site';
 import {
   XiaoruiLogo,
   XiaohongshuIcon,
-  XTwitterIcon,
   BilibiliIcon,
+  WeiboIcon,
 } from './SocialIcons';
 ---
 
@@ -15,28 +15,30 @@ import {
       <XiaoruiLogo className="mx-auto h-12 w-12 drop-shadow-sm" />
 
       <h2 class="font-editorial text-balance mt-5 text-2xl font-semibold text-forest-deep sm:text-3xl">
-        关注更新动态，或直接联系作者
+        关注官方动态，或直接联系作者
       </h2>
       <p class="mx-auto mt-2.5 max-w-lg text-[14.5px] leading-relaxed text-ink-muted">
-        版本发布、护眼排版分享、使用反馈与迁移协助，欢迎通过以下渠道找到我们。
+        版本更新、视频演示、护眼排版技巧与使用建议，欢迎通过以下官方渠道找到我们。
       </p>
     </div>
 
-    {/* Clean 4-Column Social & Direct Email Contact Cards */}
-    <div class="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
+    {/* Polished 4-Column Official Social & Email Contact Cards */}
+    <div class="mt-9 grid grid-cols-1 gap-3.5 text-left sm:grid-cols-2 lg:grid-cols-4">
       <a
         href={SITE_CONFIG.socials.xiaohongshu.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex min-h-16 items-center justify-between rounded-xl border border-forest-deep/10 bg-surface/90 px-4 py-3.5 transition-all hover:border-xhs/40 hover:bg-surface hover:shadow-sm"
+        class="card-shadow group flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-forest-deep/10 bg-surface px-4 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-xhs/40 hover:shadow-md"
       >
-        <div class="flex min-w-0 items-center gap-3">
-          <XiaohongshuIcon className="h-6 w-6 shrink-0 text-xhs" />
+        <div class="flex min-w-0 items-center gap-3.5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-xhs/10 text-xhs transition-colors group-hover:bg-xhs/15">
+            <XiaohongshuIcon className="h-5 w-5" />
+          </span>
           <div class="min-w-0">
-            <div class="text-[13.5px] font-semibold text-ink group-hover:text-xhs-text">
-              小红书
+            <div class="text-[14px] font-semibold text-ink group-hover:text-xhs-text">
+              {SITE_CONFIG.socials.xiaohongshu.name}
             </div>
-            <div class="truncate text-xs text-ink-subtle">
+            <div class="mt-0.5 truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.xiaohongshu.handle}
             </div>
           </div>
@@ -48,66 +50,68 @@ import {
       </a>
 
       <a
-        href={SITE_CONFIG.socials.twitter.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group flex min-h-16 items-center justify-between rounded-xl border border-forest-deep/10 bg-surface/90 px-4 py-3.5 transition-all hover:border-forest-deep/35 hover:bg-surface hover:shadow-sm"
-      >
-        <div class="flex min-w-0 items-center gap-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ink text-white">
-            <XTwitterIcon className="h-3.5 w-3.5" />
-          </span>
-          <div class="min-w-0">
-            <div class="text-[13.5px] font-semibold text-ink">Twitter / X</div>
-            <div class="truncate text-xs text-ink-subtle">
-              {SITE_CONFIG.socials.twitter.handle}
-            </div>
-          </div>
-        </div>
-        <ArrowUpRight
-          className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
-          aria-hidden="true"
-        />
-      </a>
-
-      <a
         href={SITE_CONFIG.socials.bilibili.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex min-h-16 items-center justify-between rounded-xl border border-forest-deep/10 bg-surface/90 px-4 py-3.5 transition-all hover:border-forest-primary/40 hover:bg-surface hover:shadow-sm"
+        class="card-shadow group flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-forest-deep/10 bg-surface px-4 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-bilibili/45 hover:shadow-md"
       >
-        <div class="flex min-w-0 items-center gap-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-bilibili/12 text-bilibili-text">
-            <BilibiliIcon className="h-4 w-4" />
+        <div class="flex min-w-0 items-center gap-3.5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bilibili/12 text-bilibili-text transition-colors group-hover:bg-bilibili/20">
+            <BilibiliIcon className="h-5 w-5" />
           </span>
           <div class="min-w-0">
-            <div class="text-[13.5px] font-semibold text-ink group-hover:text-forest-primary">
-              B站演示
+            <div class="text-[14px] font-semibold text-ink group-hover:text-bilibili-text">
+              {SITE_CONFIG.socials.bilibili.name}
             </div>
-            <div class="truncate text-xs text-ink-subtle">
+            <div class="mt-0.5 truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.bilibili.handle}
             </div>
           </div>
         </div>
         <ArrowUpRight
-          className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest-primary"
+          className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bilibili-text"
+          aria-hidden="true"
+        />
+      </a>
+
+      <a
+        href={SITE_CONFIG.socials.weibo.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card-shadow group flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-forest-deep/10 bg-surface px-4 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-weibo/40 hover:shadow-md"
+      >
+        <div class="flex min-w-0 items-center gap-3.5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-weibo/10 text-weibo transition-colors group-hover:bg-weibo/15">
+            <WeiboIcon className="h-5 w-5" />
+          </span>
+          <div class="min-w-0">
+            <div class="text-[14px] font-semibold text-ink group-hover:text-weibo-text">
+              {SITE_CONFIG.socials.weibo.name}
+            </div>
+            <div class="mt-0.5 truncate text-xs text-ink-subtle">
+              {SITE_CONFIG.socials.weibo.handle}
+            </div>
+          </div>
+        </div>
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-weibo-text"
           aria-hidden="true"
         />
       </a>
 
       <a
         href={SITE_CONFIG.getMailtoHref()}
-        class="group flex min-h-16 items-center justify-between rounded-xl border border-forest-deep/10 bg-surface/90 px-4 py-3.5 transition-all hover:border-forest-primary/45 hover:bg-surface hover:shadow-sm"
+        class="card-shadow group flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-forest-deep/10 bg-surface px-4 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-forest-primary/45 hover:shadow-md"
       >
-        <div class="flex min-w-0 items-center gap-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sage-soft text-forest-primary">
-            <Mail class="h-3.5 w-3.5" aria-hidden="true" />
+        <div class="flex min-w-0 items-center gap-3.5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest-primary transition-colors group-hover:bg-forest-deep group-hover:text-mint">
+            <Mail class="h-5 w-5" aria-hidden="true" />
           </span>
           <div class="min-w-0">
-            <div class="text-[13.5px] font-semibold text-ink group-hover:text-forest-primary">
+            <div class="text-[14px] font-semibold text-ink group-hover:text-forest-primary">
               发邮件联系
             </div>
-            <div class="truncate text-xs text-ink-subtle">
+            <div class="mt-0.5 truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.email}
             </div>
           </div>

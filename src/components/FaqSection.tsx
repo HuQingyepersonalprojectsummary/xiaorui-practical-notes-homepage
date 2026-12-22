@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Minus, ArrowUpRight, Mail } from 'lucide-react';
 import { FAQ_ITEMS, SITE_CONFIG } from '../config/site';
-import { XiaohongshuIcon, XTwitterIcon } from './SocialIcons';
+import { XiaohongshuIcon, BilibiliIcon, WeiboIcon } from './SocialIcons';
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -33,13 +33,26 @@ export default function FaqSection() {
                 />
               </a>
               <a
-                href={SITE_CONFIG.socials.twitter.url}
+                href={SITE_CONFIG.socials.bilibili.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-ink"
+                className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-bilibili-text"
               >
-                <XTwitterIcon className="h-3.5 w-3.5 text-ink" />
-                <span>在 Twitter / X 关注互动</span>
+                <BilibiliIcon className="h-4 w-4 text-bilibili-text" />
+                <span>在 B站 看实操演示</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href={SITE_CONFIG.socials.weibo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-weibo-text"
+              >
+                <WeiboIcon className="h-4 w-4 text-weibo" />
+                <span>在微博关注最新动态</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"

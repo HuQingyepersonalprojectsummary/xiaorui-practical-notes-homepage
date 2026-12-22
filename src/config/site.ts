@@ -1,7 +1,7 @@
 /**
  * 小瑞实用笔记-日记笔记小说写作一站式工具 · 站点与发布配置中心
  * ------------------------------------------------------------
- * 修改本文件即可一键替换你的小红书、Twitter(X)、GitHub、下载地址与购买链接。
+ * 修改本文件即可一键替换你的小红书、B站、微博、GitHub、下载地址与购买链接。
  */
 
 export const SITE_CONFIG = {
@@ -15,31 +15,31 @@ export const SITE_CONFIG = {
   releaseDate: '2026',
   platform: 'Windows 10 / 11 (x64) · 原生 WinUI 3',
 
-  /** 社交媒体链接（可按需替换为个人主页 URL） */
+  /** 官方社交媒体与宣传号链接 */
   socials: {
     xiaohongshu: {
       name: '小红书',
-      handle: '@小瑞实用笔记',
-      url: 'https://www.xiaohongshu.com/user/profile/your-xiaohongshu-id',
+      handle: '图文教程与护眼排版',
+      url: 'https://www.xiaohongshu.com/user/profile/5bd711a0cb19f40001fd8b06',
       description: '软件更新日志、护眼排版与写作技巧分享',
     },
-    twitter: {
-      name: 'Twitter / X',
-      handle: '@xiaorui_notes',
-      url: 'https://x.com/your_twitter_handle',
-      description: '独立开发进度、版本动态与写作工作流分享',
+    bilibili: {
+      name: 'B站宣传号',
+      handle: '视频演示与上手教程',
+      url: 'https://space.bilibili.com/1522750716',
+      description: '视频上手教程、小说写作与 NAS 同步实战演示',
+    },
+    weibo: {
+      name: '微博宣传号',
+      handle: '版本快讯与日常互动',
+      url: 'https://weibo.com/u/1465038293',
+      description: '版本发布快讯、更新公告与作者互动',
     },
     github: {
       name: 'GitHub',
       handle: 'vicky-clair/xiaorui-mknote',
       url: 'https://github.com/vicky-clair/xiaorui-mknote',
       description: '源码动态、问题反馈、功能建议与版本发布',
-    },
-    bilibili: {
-      name: 'B站',
-      handle: '小瑞实用笔记',
-      url: 'https://space.bilibili.com/your-bilibili-uid',
-      description: '视频上手教程、小说写作与 NAS 同步实战演示',
     },
     email: 'cmhujunrui@126.com',
     wechatId: 'xiaorui_notes_kf',

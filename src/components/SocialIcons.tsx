@@ -71,6 +71,33 @@ export function GitHubIcon({ className = 'w-4 h-4' }: IconProps) {
   );
 }
 
+/** 微博 (Weibo) 标识图标 */
+export function WeiboIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M9.6 19.6c-4.3 0-7.6-2.1-7.6-5.2 0-1.9 1.1-4.1 3-6 2.5-2.5 5.4-3.6 6.6-2.4.5.5.6 1.3.3 2.3 1.4-.6 2.8-.6 3.5.1.6.6.6 1.6.1 2.7 1.3.7 2.1 1.8 2.1 3.1 0 3.1-3.5 5.4-8 5.4Z"
+        fill="currentColor"
+      />
+      <ellipse cx="9.4" cy="14.9" rx="3.7" ry="2.6" fill="#FFFFFF" />
+      <circle cx="8.8" cy="15.1" r="1.45" fill="currentColor" />
+      <circle cx="8.3" cy="14.6" r="0.45" fill="#FFFFFF" />
+      <path
+        d="M15.8 5.4a5.2 5.2 0 0 1 4.5 4.5M15.5 8.1a2.6 2.6 0 0 1 2.2 2.2"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 /** B站标识图标 */
 export function BilibiliIcon({ className = 'w-4 h-4' }: IconProps) {
   return (
