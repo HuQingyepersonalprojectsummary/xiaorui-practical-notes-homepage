@@ -1,67 +1,22 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
+import { TRANSLATIONS, type Locale } from '../i18n/translations';
 import type { OptimizedImageAsset } from './HeroShowcase';
 
-interface FeatureTab {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  badge: string;
-  spotlight: string;
-  imageTransform: string;
-}
-
-const FEATURE_TABS: FeatureTab[] = [
-  {
-    id: 'notebooks',
-    title: '多级笔记本、双引擎大纲与右侧设定对照',
-    description:
-      '左侧清晰管理多级笔记本与标签，支持列表级整本总字数统计；右侧抽屉一屏聚合 Markdown 与富文本大纲目录、设定集/大纲双篇对照（边看边微调）、反向链接与加密附件，配合力导向知识图谱秒速串联灵感。',
-    image: '/images/showcase-outline.png',
-    badge: '大纲 · 设定对照 · 反链 · 知识图谱',
-    spotlight: '右侧大纲 / 对照 / 反向链接面板展开',
-    imageTransform: 'scale-[1.06] origin-right',
-  },
-  {
-    id: 'editor',
-    title: '富文本 + Markdown 双引擎，F11 禅意专注写作',
-    description:
-      '同一套软件混写富文本（单按钮取色、表格、行排序/去重）与 Markdown（行内预览 / 分屏 / 阅读三态、YAML 属性、KaTeX 公式、Mermaid 图表与 150+ 离线 Emoji）。按 F11 一键隐藏全部栏位并开启打字机居中滚动。',
-    image: '/images/showcase-split.png',
-    badge: '双内核编辑器 · F11 禅意模式 · 打字机居中',
-    spotlight: '行内预览 / 分屏 / 阅读三态宽屏视图',
-    imageTransform: 'scale-100 origin-center',
-  },
-  {
-    id: 'vim-theme',
-    title: '双内核深度 Vim、固定视觉行号与 16 套护眼主题',
-    description:
-      '富文本与 Markdown 均内置完整 Vim 模式（支持 V 键蓝底选段直通 Windows 剪贴板、:行号置顶直达、中文输入法友好）与不跳变的固定视觉行号；搭配浅色 8 套 + 深色 8 套护眼背景、5 种纸张纹理与行距/字间距精细调节。',
-    image: '/images/showcase-clean.png',
-    badge: '双内核 Vim · 固定视觉行号 · 16 套护眼主题',
-    spotlight: '极简纯白主题 + 底部 Vim NORMAL 状态栏',
-    imageTransform: 'scale-[1.05] origin-bottom',
-  },
-  {
-    id: 'diary-novel',
-    title: '今日日记日历、每日码字目标与历史快照',
-    description:
-      '顶部「今日日记」自动按月归档并附月度日历蓝点索引；底部实时追踪每日码字目标与整本总字数；内置 5 分钟自动加密历史快照、纯内存区域截图（Ctrl+Shift+A）与桌面置顶便签，改稿与灵感收集都顺手。',
-    image: '/images/showcase-outline.png',
-    badge: '今日日记 · 码字目标 · 快照与截屏',
-    spotlight: '左上角「今日日记」入口 + 笔记本总字数统计',
-    imageTransform: 'scale-[1.12] origin-top-left',
-  },
-];
-
 interface FeatureShowcaseProps {
+  lang?: Locale;
   optimizedImages?: Record<string, OptimizedImageAsset>;
 }
 
-export default function FeatureShowcase({ optimizedImages = {} }: FeatureShowcaseProps) {
-  const [activeId, setActiveId] = useState<string>(FEATURE_TABS[0].id);
-  const activeFeature = FEATURE_TABS.find((f) => f.id === activeId) ?? FEATURE_TABS[0];
+export default function FeatureShowcase({
+  lang = 'zh',
+  optimizedImages = {},
+}: FeatureShowcaseProps) {
+  const t = TRANSLATIONS[lang].features;
+  const tabs = t.tabs;
+
+  const [activeId, setActiveId] = useState<string>(tabs[0].id);
+  const activeFeature = tabs.find((f) => f.id === activeId) ?? tabs[0];
   const activeAsset = optimizedImages[activeFeature.image];
   const imgSrc = activeAsset?.src ?? activeFeature.image;
   const imgWidth = activeAsset?.width ?? 1691;
@@ -73,16 +28,16 @@ export default function FeatureShowcase({ optimizedImages = {} }: FeatureShowcas
         {/* Left: Editorial Copy + Accessible Interactive Accordion */}
         <div className="lg:col-span-5">
           <h2 className="font-editorial text-balance text-3xl font-semibold leading-[1.2] text-forest-deep sm:text-4xl">
-            一本装下，
+            {t.headingLine1}
             <br />
-            日记、笔记与长篇创作。
+            {t.headingLine2}
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">
-            告别在好几个编辑器之间来回切换。把灵感随记、技术博客、项目资料与小说手稿统一收纳，既轻量顺手，又足够专业。
+            {t.intro}
           </p>
 
           <div className="mt-8 divide-y divide-forest-deep/12 border-t border-b border-forest-deep/12">
-            {FEATURE_TABS.map((item) => {
+            {tabs.map((item) => {
               const isOpen = item.id === activeId;
               const panelId = `feature-panel-${item.id}`;
               return (
@@ -123,7 +78,7 @@ export default function FeatureShowcase({ optimizedImages = {} }: FeatureShowcas
           </div>
         </div>
 
-        {/* Right: Soft Sage Rounded Backdrop + Real App Screenshot with Distinct Focal Framing */}
+        {/* Right: Soft Sage Rounded Backdrop + Real App Screenshot */}
         <div className="lg:col-span-7">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sage-frame-start via-sage-frame-mid to-sage-frame-end p-5 sm:p-8">
             <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
@@ -132,7 +87,7 @@ export default function FeatureShowcase({ optimizedImages = {} }: FeatureShowcas
                 {activeFeature.badge}
               </span>
               <span className="hidden text-xs font-medium text-forest-deep/75 sm:inline">
-                真实桌面端界面截图
+                {t.realScreenshotLabel}
               </span>
             </div>
 
@@ -151,9 +106,10 @@ export default function FeatureShowcase({ optimizedImages = {} }: FeatureShowcas
                 className="flex items-center justify-between border-t border-forest-deep/8 bg-surface-subtle/95 px-4 py-2 text-xs text-ink-muted"
               >
                 <span className="font-medium text-forest-deep">
-                  当前聚焦：{activeFeature.spotlight}
+                  {t.spotlightPrefix}
+                  {activeFeature.spotlight}
                 </span>
-                <span className="hidden text-ink-subtle sm:inline">WinUI 3 实景</span>
+                <span className="hidden text-ink-subtle sm:inline">{t.winuiBadge}</span>
               </div>
             </div>
           </div>

@@ -1,7 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import { ShieldCheck, Lock, HardDrive, ArrowUpRight } from 'lucide-react';
+import { TRANSLATIONS, type Locale } from '../i18n/translations';
 import showcaseCleanImg from '../assets/images/showcase-clean.png';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const t = TRANSLATIONS[lang].offline;
 ---
 
 <section id="offline" class="dark-surface scroll-mt-24 bg-forest-deep py-16 text-white sm:py-20">
@@ -22,7 +30,7 @@ import showcaseCleanImg from '../assets/images/showcase-clean.png';
               <span>WinUI 3 Vault</span>
             </span>
             <span class="font-mono text-[11px] tracking-wide text-forest-ink-muted">
-              SQLCIPHER AES-256 · E2EE SYNC
+              {t.bezelSubtitle}
             </span>
           </div>
           <div class="overflow-hidden rounded-lg bg-surface">
@@ -32,7 +40,7 @@ import showcaseCleanImg from '../assets/images/showcase-clean.png';
               sizes="(max-width: 1024px) 92vw, 520px"
               format="webp"
               quality={85}
-              alt="小瑞实用笔记本地加密与纯净离线写作界面"
+              alt={t.imgAlt}
               class="block aspect-[16/10.5] h-auto w-full object-cover object-top"
               loading="lazy"
             />
@@ -43,47 +51,56 @@ import showcaseCleanImg from '../assets/images/showcase-clean.png';
         <div class="mt-4 grid grid-cols-3 gap-2 text-center">
           <div class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2.5">
             <Lock class="mx-auto mb-1 h-4 w-4 text-mint" aria-hidden="true" />
-            <div class="text-xs font-medium text-white/95">AES-256 整库加密</div>
+            <div class="text-xs font-medium text-white/95">{t.pills[0]}</div>
           </div>
           <div class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2.5">
             <ShieldCheck class="mx-auto mb-1 h-4 w-4 text-mint" aria-hidden="true" />
-            <div class="text-xs font-medium text-white/95">零联网离线沙箱</div>
+            <div class="text-xs font-medium text-white/95">{t.pills[1]}</div>
           </div>
           <div class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2.5">
             <HardDrive class="mx-auto mb-1 h-4 w-4 text-mint" aria-hidden="true" />
-            <div class="text-xs font-medium text-white/95">U 盘便携 + NAS</div>
+            <div class="text-xs font-medium text-white/95">{t.pills[2]}</div>
           </div>
         </div>
       </div>
     </div>
 
-    {/* Right Copy: Real Security & Local-First Architecture */}
+    {/* Right Copy */}
     <div class="lg:col-span-6 lg:pl-4">
       <h2 class="font-editorial text-balance text-3xl font-semibold leading-[1.2] text-white sm:text-4xl">
-        私密日记与小说手稿，
+        {t.headingLine1}
         <br />
-        真正 100% 掌握在自己手里。
+        {t.headingLine2}
       </h2>
       <p class="mt-5 text-[15px] leading-relaxed text-forest-ink">
-        无需云账号、不怕平台停服与审查。所有正文、区域截图与附件均经 <strong class="font-semibold text-white">SQLCipher AES-256 + AES-256-GCM</strong> 双重加密落盘，磁盘零明文残留；同时支持 <strong class="font-semibold text-white">Windows Hello 生物锁</strong>、单篇独立密码、防崩溃预写日志与 U 盘便携强口令模式。
+        {t.p1Before}
+        <strong class="font-semibold text-white">{t.p1Strong1}</strong>
+        {t.p1Middle}
+        <strong class="font-semibold text-white">{t.p1Strong2}</strong>
+        {t.p1After}
       </p>
       <p class="mt-4 text-[15px] leading-relaxed text-forest-ink-muted">
-        多设备协作时可通过内置的 <strong class="font-semibold text-white">群晖 NAS (WebDAV / SMB) / 通用 WebDAV</strong> 执行端到端加密（E2EE）4 策略同步，顶部一键触发；也支持随时一键导出标准 Markdown、独立单文件 HTML 或排版精美的 A4 PDF，绝不绑架你的文字。
+        {t.p2Before}
+        <strong class="font-semibold text-white">{t.p2Strong}</strong>
+        {t.p2After}
       </p>
 
       <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a
-          href="/privacy"
+          href={t.privacyHref}
           class="group inline-flex min-h-10 items-center gap-1.5 text-[14px] font-semibold text-mint transition-colors hover:text-white"
         >
-          <span>查看完整中英隐私政策</span>
-          <ArrowUpRight class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          <span>{t.privacyLink}</span>
+          <ArrowUpRight
+            class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </a>
         <a
           href="#faq"
           class="inline-flex min-h-10 items-center gap-1.5 text-[14px] font-medium text-forest-ink underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
         >
-          加密架构与同步问答
+          {t.faqLink}
         </a>
       </div>
     </div>

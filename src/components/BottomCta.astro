@@ -1,12 +1,21 @@
 ---
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { TRANSLATIONS, type Locale } from '../i18n/translations';
 import {
   XiaoruiLogo,
   XiaohongshuIcon,
   BilibiliIcon,
   WeiboIcon,
 } from './SocialIcons';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'zh' } = Astro.props;
+const dict = TRANSLATIONS[lang];
+const t = dict.community;
 ---
 
 <section id="community" class="scroll-mt-24 bg-paper-warm py-16 sm:py-20">
@@ -15,10 +24,10 @@ import {
       <XiaoruiLogo className="mx-auto h-12 w-12 drop-shadow-sm" />
 
       <h2 class="font-editorial text-balance mt-5 text-2xl font-semibold text-forest-deep sm:text-3xl">
-        关注官方动态，或直接联系作者
+        {t.heading}
       </h2>
       <p class="mx-auto mt-2.5 max-w-lg text-[14.5px] leading-relaxed text-ink-muted">
-        版本更新、视频演示、护眼排版技巧与使用建议，欢迎通过以下官方渠道找到我们。
+        {t.subtitle}
       </p>
     </div>
 
@@ -36,10 +45,10 @@ import {
           </span>
           <div class="min-w-0">
             <div class="text-[14px] font-semibold text-ink group-hover:text-xhs-text">
-              {SITE_CONFIG.socials.xiaohongshu.name}
+              {t.xhsName}
             </div>
             <div class="mt-0.5 truncate text-xs text-ink-subtle">
-              {SITE_CONFIG.socials.xiaohongshu.handle}
+              {t.xhsDesc}
             </div>
           </div>
         </div>
@@ -61,10 +70,10 @@ import {
           </span>
           <div class="min-w-0">
             <div class="text-[14px] font-semibold text-ink group-hover:text-bilibili-text">
-              {SITE_CONFIG.socials.bilibili.name}
+              {t.bilibiliName}
             </div>
             <div class="mt-0.5 truncate text-xs text-ink-subtle">
-              {SITE_CONFIG.socials.bilibili.handle}
+              {t.bilibiliDesc}
             </div>
           </div>
         </div>
@@ -86,10 +95,10 @@ import {
           </span>
           <div class="min-w-0">
             <div class="text-[14px] font-semibold text-ink group-hover:text-weibo-text">
-              {SITE_CONFIG.socials.weibo.name}
+              {t.weiboName}
             </div>
             <div class="mt-0.5 truncate text-xs text-ink-subtle">
-              {SITE_CONFIG.socials.weibo.handle}
+              {t.weiboDesc}
             </div>
           </div>
         </div>
@@ -100,7 +109,10 @@ import {
       </a>
 
       <a
-        href={SITE_CONFIG.getMailtoHref()}
+        href={SITE_CONFIG.getMailtoHref(
+          dict.mailto.defaultSubject,
+          dict.mailto.defaultBody
+        )}
         class="card-shadow group flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-forest-deep/10 bg-surface px-4 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-forest-primary/45 hover:shadow-md"
       >
         <div class="flex min-w-0 items-center gap-3.5">
@@ -109,7 +121,7 @@ import {
           </span>
           <div class="min-w-0">
             <div class="text-[14px] font-semibold text-ink group-hover:text-forest-primary">
-              发邮件联系
+              {t.emailName}
             </div>
             <div class="mt-0.5 truncate text-xs text-ink-subtle">
               {SITE_CONFIG.socials.email}

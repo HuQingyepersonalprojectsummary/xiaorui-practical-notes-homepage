@@ -1,9 +1,16 @@
 import React, { useState } from 'react';
 import { Plus, Minus, ArrowUpRight, Mail } from 'lucide-react';
-import { FAQ_ITEMS, SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
+import { TRANSLATIONS, type Locale } from '../i18n/translations';
 import { XiaohongshuIcon, BilibiliIcon, WeiboIcon } from './SocialIcons';
 
-export default function FaqSection() {
+interface FaqSectionProps {
+  lang?: Locale;
+}
+
+export default function FaqSection({ lang = 'zh' }: FaqSectionProps) {
+  const dict = TRANSLATIONS[lang];
+  const t = dict.faq;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -13,10 +20,10 @@ export default function FaqSection() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
             <h2 className="font-editorial text-balance text-3xl font-semibold text-forest-deep sm:text-4xl">
-              常见问题
+              {t.heading}
             </h2>
             <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">
-              还有其他使用疑问、迁移咨询或购买建议？欢迎直接通过社交媒体找到作者。
+              {t.intro}
             </p>
             <div className="mt-5 flex flex-col gap-2">
               <a
@@ -26,7 +33,7 @@ export default function FaqSection() {
                 className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-xhs-text"
               >
                 <XiaohongshuIcon className="h-4 w-4 text-xhs" />
-                <span>在小红书私信咨询</span>
+                <span>{t.xhsLink}</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -39,7 +46,7 @@ export default function FaqSection() {
                 className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-bilibili-text"
               >
                 <BilibiliIcon className="h-4 w-4 text-bilibili-text" />
-                <span>在 B站 看实操演示</span>
+                <span>{t.bilibiliLink}</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -52,18 +59,24 @@ export default function FaqSection() {
                 className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-weibo-text"
               >
                 <WeiboIcon className="h-4 w-4 text-weibo" />
-                <span>在微博关注最新动态</span>
+                <span>{t.weiboLink}</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
               <a
-                href={SITE_CONFIG.getMailtoHref()}
+                href={SITE_CONFIG.getMailtoHref(
+                  dict.mailto.defaultSubject,
+                  dict.mailto.defaultBody
+                )}
                 className="group inline-flex min-h-10 w-fit items-center gap-2 text-[14px] font-semibold text-forest-primary transition-colors hover:text-forest-deep"
               >
                 <Mail className="h-4 w-4 text-forest-primary" aria-hidden="true" />
-                <span>发邮件联系：{SITE_CONFIG.socials.email}</span>
+                <span>
+                  {t.emailLinkPrefix}
+                  {SITE_CONFIG.socials.email}
+                </span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -76,7 +89,7 @@ export default function FaqSection() {
         {/* Right Accessible Accordion List */}
         <div className="lg:col-span-8">
           <div className="divide-y divide-forest-deep/12 border-t border-b border-forest-deep/12">
-            {FAQ_ITEMS.map((item, idx) => {
+            {t.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               const panelId = `faq-panel-${idx}`;
               return (

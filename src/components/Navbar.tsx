@@ -1,17 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { LOCALE_META, TRANSLATIONS, type Locale } from '../i18n/translations';
 import { XiaoruiLogo } from './SocialIcons';
+import LanguageSwitcher from './LanguageSwitcher';
 
-const NAV_LINKS = [
-  { id: 'demo', label: '实景演示', href: '#demo' },
-  { id: 'features', label: '核心功能', href: '#features' },
-  { id: 'offline', label: '加密同步', href: '#offline' },
-  { id: 'pricing', label: '版本定价', href: '#pricing' },
-  { id: 'faq', label: '常见问题', href: '#faq' },
-];
+interface NavbarProps {
+  lang?: Locale;
+}
 
-export default function Navbar() {
+export default function Navbar({ lang = 'zh' }: NavbarProps) {
+  const t = TRANSLATIONS[lang];
+  const homePath = LOCALE_META[lang].path;
+
+  const navLinks = [
+    { id: 'demo', label: t.nav.links.demo, href: '#demo' },
+    { id: 'features', label: t.nav.links.features, href: '#features' },
+    { id: 'offline', label: t.nav.links.offline, href: '#offline' },
+    { id: 'pricing', label: t.nav.links.pricing, href: '#pricing' },
+    { id: 'faq', label: t.nav.links.faq, href: '#faq' },
+  ];
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
@@ -24,11 +33,10 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lightweight ScrollSpy for active navigation feedback
   useEffect(() => {
-    const sections = NAV_LINKS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
+    const sections = ['demo', 'features', 'offline', 'pricing', 'faq']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -47,7 +55,6 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Close mobile drawer on Escape and restore focus to trigger button
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -71,14 +78,14 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         {/* Brand */}
         <a
-          href="#"
+          href={homePath}
           className="group inline-flex shrink-0 items-center gap-2.5 rounded-lg py-1"
-          aria-label={SITE_CONFIG.brandName}
+          aria-label={t.brand.name}
         >
           <XiaoruiLogo className="h-7 w-7 transition-transform duration-200 group-hover:scale-105" />
           <div className="flex items-baseline gap-2">
             <span className="text-[15px] font-semibold tracking-tight text-forest-deep">
-              {SITE_CONFIG.brandName}
+              {t.brand.name}
             </span>
             <span className="hidden rounded-full bg-forest-primary/10 px-2 py-0.5 text-xs font-medium text-forest-primary xl:inline-block">
               {SITE_CONFIG.version}
@@ -86,9 +93,9 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* Center Nav — clean spacing on desktop */}
-        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="主导航">
-          {NAV_LINKS.map((item) => {
+        {/* Center Nav */}
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label={t.nav.ariaMain}>
+          {navLinks.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
@@ -113,8 +120,13 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Primary CTA only (social links live in lower sections & footer) */}
-        <div className="hidden shrink-0 items-center lg:flex">
+        {/* Right: Language Switcher + Primary Store CTA */}
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+          <LanguageSwitcher
+            currentLang={lang}
+            ariaLabel={t.nav.langSwitcherLabel}
+            variant="dropdown"
+          />
           <a
             href={SITE_CONFIG.downloads.microsoftStore}
             target="_blank"
@@ -122,12 +134,17 @@ export default function Navbar() {
             className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-forest-deep px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-white shadow-sm transition-all hover:bg-forest-primary active:scale-[0.98]"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>微软商店下载</span>
+            <span>{t.nav.downloadCta}</span>
           </a>
         </div>
 
-        {/* Tablet/Mobile Quick CTA + Drawer Toggle (>= 40px touch target) */}
+        {/* Tablet/Mobile Quick Language + CTA + Drawer Toggle */}
         <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher
+            currentLang={lang}
+            ariaLabel={t.nav.langSwitcherLabel}
+            variant="dropdown"
+          />
           <a
             href={SITE_CONFIG.downloads.microsoftStore}
             target="_blank"
@@ -135,14 +152,14 @@ export default function Navbar() {
             className="hidden min-h-10 items-center gap-1.5 rounded-lg bg-forest-deep px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-forest-primary sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>微软商店下载</span>
+            <span>{t.nav.downloadCta}</span>
           </a>
           <button
             ref={toggleBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-forest-deep/12 bg-surface/80 text-forest-deep transition-colors hover:bg-surface"
-            aria-label={mobileOpen ? '关闭导航菜单' : '打开导航菜单'}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
           >
@@ -161,8 +178,8 @@ export default function Navbar() {
           id="mobile-nav-drawer"
           className="animate-fade-soft border-t border-forest-deep/10 bg-paper px-5 pb-6 pt-4 shadow-lg lg:hidden"
         >
-          <nav className="flex flex-col space-y-1" aria-label="移动端主导航">
-            {NAV_LINKS.map((item) => {
+          <nav className="flex flex-col space-y-1" aria-label={t.nav.ariaMobile}>
+            {navLinks.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <a
@@ -181,7 +198,16 @@ export default function Navbar() {
               );
             })}
           </nav>
-          <div className="mt-4 border-t border-forest-deep/10 pt-4">
+
+          <div className="mt-4 flex flex-col gap-3 border-t border-forest-deep/10 pt-4">
+            <div className="flex justify-center">
+              <LanguageSwitcher
+                currentLang={lang}
+                ariaLabel={t.nav.langSwitcherLabel}
+                variant="inline"
+                onAfterSelect={() => setMobileOpen(false)}
+              />
+            </div>
             <a
               href={SITE_CONFIG.downloads.microsoftStore}
               target="_blank"
@@ -190,7 +216,7 @@ export default function Navbar() {
               className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-forest-deep px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-primary"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>前往 Microsoft Store 免费试用 7 天</span>
+              <span>{t.nav.mobileDownloadCta}</span>
             </a>
           </div>
         </div>

@@ -1,44 +1,65 @@
 ---
 import '../styles/global.css';
-import { SITE_CONFIG } from '../config/site';
+import { LOCALE_META, TRANSLATIONS, type Locale } from '../i18n/translations';
 
 interface Props {
+  lang?: Locale;
   title?: string;
   description?: string;
+  autoDetectLocale?: boolean;
 }
 
 const {
-  title = SITE_CONFIG.fullTitle,
-  description = SITE_CONFIG.description,
+  lang = 'zh',
+  title,
+  description,
+  autoDetectLocale = false,
 } = Astro.props;
+
+const dict = TRANSLATIONS[lang];
+const metaTitle = title ?? dict.meta.title;
+const metaDesc = description ?? dict.meta.description;
+const htmlLang = LOCALE_META[lang].htmlLang;
+const googleFontsHref =
+  lang === 'ja'
+    ? 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDesc} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDesc} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/images/showcase-outline.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={metaDesc} />
+    <link rel="alternate" hreflang="zh-CN" href="/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="ja" href="/ja/" />
+    <link rel="alternate" hreflang="x-default" href="/" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/app-icon.png" />
     <link rel="apple-touch-icon" href="/app-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href={googleFontsHref} rel="stylesheet" />
+    {
+      autoDetectLocale && (
+        <script is:inline>
+          {`(function(){try{var p=window.location.pathname;if(p!=='/'&&p!=='/index.html')return;var m={zh:'/',en:'/en/',ja:'/ja/'};var q=new URLSearchParams(window.location.search).get('lang');if(q&&m[q]){localStorage.setItem('xr_lang',q);if(q!=='zh')window.location.replace(m[q]+window.location.hash);return;}var s=localStorage.getItem('xr_lang');if(s&&m[s]){if(s!=='zh')window.location.replace(m[s]+window.location.hash);return;}var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];for(var i=0;i<ls.length;i++){var c=String(ls[i]||'').toLowerCase();if(c.indexOf('zh')===0)return;if(c.indexOf('ja')===0){window.location.replace('/ja/'+window.location.hash);return;}if(c.indexOf('en')===0){window.location.replace('/en/'+window.location.hash);return;}}}catch(e){}})();`}
+        </script>
+      )
+    }
   </head>
   <body class="bg-paper text-ink antialiased selection:bg-forest-primary/15 selection:text-forest-deep">
-    <a href="#main-content" class="skip-link">跳至正文内容</a>
+    <a href="#main-content" class="skip-link">{dict.meta.skipToContent}</a>
     <slot />
   </body>
 </html>

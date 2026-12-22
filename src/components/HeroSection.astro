@@ -1,18 +1,21 @@
 ---
 import { Download, ArrowDown } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { TRANSLATIONS, type Locale } from '../i18n/translations';
 import HeroShowcase, { type OptimizedImageAsset } from './HeroShowcase';
 
 interface Props {
+  lang?: Locale;
   optimizedImages?: Record<string, OptimizedImageAsset>;
 }
 
-const { optimizedImages = {} } = Astro.props;
+const { lang = 'zh', optimizedImages = {} } = Astro.props;
+const t = TRANSLATIONS[lang];
 ---
 
 <section class="relative overflow-hidden pb-14 pt-12 sm:pb-20 sm:pt-16">
   <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
-    {/* Left Flanking Tilted Tactile Diary Card — visible on 2xl for generous text clearance */}
+    {/* Left Flanking Tilted Tactile Diary Card */}
     <div
       class="polaroid-shadow pointer-events-none absolute -left-8 top-2 hidden w-44 -rotate-6 rounded-sm bg-surface p-2.5 pb-4 2xl:block"
       aria-hidden="true"
@@ -20,7 +23,7 @@ const { optimizedImages = {} } = Astro.props;
       <div class="absolute -top-2.5 left-1/2 h-5 w-14 -translate-x-1/2 rotate-2 bg-tape-warm/75 backdrop-blur-[1px]"></div>
       <div class="rounded-[2px] border border-forest-deep/8 bg-diary-pink p-3">
         <div class="flex items-center justify-between text-xs font-semibold text-forest-deep">
-          <span>今日日记</span>
+          <span>{t.hero.leftCardTitle}</span>
           <span class="font-mono text-[10px] text-forest-primary">MD</span>
         </div>
         <div class="mt-2 space-y-1.5">
@@ -30,14 +33,14 @@ const { optimizedImages = {} } = Astro.props;
           <div class="h-1.5 w-5/6 rounded-full bg-forest-deep/12"></div>
         </div>
         <div class="mt-3 flex items-center justify-between border-t border-forest-deep/10 pt-2">
-          <span class="font-mono text-[10px] text-ink-muted">718 / 2,000 字</span>
+          <span class="font-mono text-[10px] text-ink-muted">{t.hero.leftCardWords}</span>
           <span class="h-1.5 w-8 overflow-hidden rounded-full bg-surface">
             <span class="block h-full w-2/5 rounded-full bg-forest-primary"></span>
           </span>
         </div>
       </div>
       <p class="font-editorial mt-2 text-center text-xs italic text-ink-muted">
-        Daily Writing
+        {t.hero.leftCardCaption}
       </p>
     </div>
 
@@ -49,7 +52,7 @@ const { optimizedImages = {} } = Astro.props;
       <div class="absolute -top-2.5 left-1/2 h-5 w-14 -translate-x-1/2 -rotate-3 bg-tape-sage/80 backdrop-blur-[1px]"></div>
       <div class="border border-dashed border-forest-deep/20 p-2.5">
         <div class="flex items-center justify-between font-mono text-[10px] text-forest-deep/80">
-          <span>[[双链图谱]]</span>
+          <span class="truncate">{t.hero.rightCardGraph}</span>
           <span>VIM</span>
         </div>
         <svg viewBox="0 0 120 74" class="mt-2 h-16 w-full" fill="none">
@@ -65,9 +68,9 @@ const { optimizedImages = {} } = Astro.props;
           <circle cx="54" cy="54" r="5.5" fill="#103127" />
         </svg>
         <div class="mt-1 flex justify-between text-[10px] text-forest-deep/75">
-          <span>大纲</span>
-          <span>对照</span>
-          <span>反链</span>
+          <span>{t.hero.rightCardTabs[0]}</span>
+          <span>{t.hero.rightCardTabs[1]}</span>
+          <span>{t.hero.rightCardTabs[2]}</span>
         </div>
       </div>
     </div>
@@ -76,16 +79,16 @@ const { optimizedImages = {} } = Astro.props;
     <div class="mx-auto max-w-3xl text-center">
       <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-forest-deep/10 bg-surface/85 px-3.5 py-1.5 text-xs font-medium text-ink-muted shadow-2xs">
         <span class="h-1.5 w-1.5 rounded-full bg-forest-primary" aria-hidden="true"></span>
-        <span>{SITE_CONFIG.tagline}</span>
+        <span>{t.brand.tagline}</span>
       </div>
 
-      <h1 class="font-editorial text-balance text-4xl font-semibold leading-[1.16] tracking-tight text-forest-deep sm:text-5xl md:text-[58px]">
-        提笔记录，
-        <span class="editorial-accent">灵感成章。</span>
+      <h1 class="font-editorial text-balance text-4xl font-semibold leading-[1.16] tracking-tight text-forest-deep sm:text-5xl md:text-[56px]">
+        {t.hero.headlineStart}
+        <span class="editorial-accent">{t.hero.headlineAccent}</span>
       </h1>
 
       <p class="mx-auto mt-5 max-w-2xl text-[15.5px] leading-relaxed text-ink-muted sm:text-[17px]">
-        基于 Windows 原生 WinUI 3 与 AES-256 整库加密构建。集富文本与 Markdown 双引擎、F11 禅意模式、今日日记日历、设定集对照与群晖 NAS 端到端同步于一体。
+        {t.hero.subtitle}
       </p>
 
       {/* Primary Action Buttons */}
@@ -97,23 +100,23 @@ const { optimizedImages = {} } = Astro.props;
           class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-forest-primary px-6 py-3 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-forest-deep active:scale-[0.98]"
         >
           <Download class="h-4 w-4" aria-hidden="true" />
-          <span>Microsoft Store 免费试用 7 天</span>
+          <span>{t.hero.primaryCta}</span>
         </a>
         <a
           href="#demo"
           class="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 py-3 text-[14.5px] font-medium text-ink transition-colors hover:bg-forest-deep/5 hover:text-forest-deep"
         >
-          <span>查看实景界面</span>
+          <span>{t.hero.secondaryCta}</span>
           <ArrowDown class="h-4 w-4 text-ink-muted" aria-hidden="true" />
         </a>
       </div>
 
       <p class="mt-4 text-xs text-ink-subtle">
-        Windows 10/11 原生 · 零账号纯本地 · 支持 U 盘便携
+        {t.hero.platformHint}
       </p>
     </div>
   </div>
 
   {/* Real Interactive Application Showcase (React Island) */}
-  <HeroShowcase client:load optimizedImages={optimizedImages} />
+  <HeroShowcase client:load lang={lang} optimizedImages={optimizedImages} />
 </section>

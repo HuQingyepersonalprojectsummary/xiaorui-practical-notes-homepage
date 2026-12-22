@@ -1,0 +1,61 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar';
+import HeroSection from './HeroSection.astro';
+import FeatureShowcase from './FeatureShowcase';
+import OfflinePrivacyBand from './OfflinePrivacyBand.astro';
+import PricingSection from './PricingSection';
+import FaqSection from './FaqSection';
+import BottomCta from './BottomCta.astro';
+import Footer from './Footer.astro';
+import type { Locale } from '../i18n/translations';
+
+import showcaseOutlineImg from '../assets/images/showcase-outline.png';
+import showcaseSplitImg from '../assets/images/showcase-split.png';
+import showcaseCleanImg from '../assets/images/showcase-clean.png';
+
+interface Props {
+  lang?: Locale;
+  autoDetectLocale?: boolean;
+}
+
+const { lang = 'zh', autoDetectLocale = false } = Astro.props;
+
+const [outlineOpt, splitOpt, cleanOpt] = await Promise.all([
+  getImage({ src: showcaseOutlineImg, format: 'webp', quality: 86 }),
+  getImage({ src: showcaseSplitImg, format: 'webp', quality: 86 }),
+  getImage({ src: showcaseCleanImg, format: 'webp', quality: 86 }),
+]);
+
+const optimizedImages = {
+  '/images/showcase-outline.png': {
+    src: outlineOpt.src,
+    width: outlineOpt.attributes.width as number,
+    height: outlineOpt.attributes.height as number,
+  },
+  '/images/showcase-split.png': {
+    src: splitOpt.src,
+    width: splitOpt.attributes.width as number,
+    height: splitOpt.attributes.height as number,
+  },
+  '/images/showcase-clean.png': {
+    src: cleanOpt.src,
+    width: cleanOpt.attributes.width as number,
+    height: cleanOpt.attributes.height as number,
+  },
+};
+---
+
+<BaseLayout lang={lang} autoDetectLocale={autoDetectLocale}>
+  <Navbar client:load lang={lang} />
+  <main id="main-content">
+    <HeroSection lang={lang} optimizedImages={optimizedImages} />
+    <FeatureShowcase client:visible lang={lang} optimizedImages={optimizedImages} />
+    <OfflinePrivacyBand lang={lang} />
+    <PricingSection client:visible lang={lang} />
+    <FaqSection client:visible lang={lang} />
+    <BottomCta lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>
