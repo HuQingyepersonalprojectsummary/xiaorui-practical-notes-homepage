@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatsDashboard from '../components/StatsDashboard';
+
+export const prerender = false;
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<BaseLayout
+  lang="zh"
+  title="站长访问统计 · 小瑞实用笔记"
+  description="私密流量统计看板"
+  noIndex={true}
+  trackVisit={false}
+>
+  <main id="main-content" class="min-h-screen bg-paper">
+    <StatsDashboard client:load />
+  </main>
+</BaseLayout>

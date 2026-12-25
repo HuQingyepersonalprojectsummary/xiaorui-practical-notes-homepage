@@ -7,6 +7,8 @@ interface Props {
   title?: string;
   description?: string;
   autoDetectLocale?: boolean;
+  noIndex?: boolean;
+  trackVisit?: boolean;
 }
 
 const {
@@ -14,6 +16,8 @@ const {
   title,
   description,
   autoDetectLocale = false,
+  noIndex = false,
+  trackVisit = true,
 } = Astro.props;
 
 const dict = TRANSLATIONS[lang];
@@ -33,6 +37,7 @@ const googleFontsHref =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{metaTitle}</title>
     <meta name="description" content={metaDesc} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={metaTitle} />
     <meta property="og:description" content={metaDesc} />
     <meta property="og:type" content="website" />
@@ -40,10 +45,16 @@ const googleFontsHref =
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={metaTitle} />
     <meta name="twitter:description" content={metaDesc} />
-    <link rel="alternate" hreflang="zh-CN" href="/" />
-    <link rel="alternate" hreflang="en" href="/en/" />
-    <link rel="alternate" hreflang="ja" href="/ja/" />
-    <link rel="alternate" hreflang="x-default" href="/" />
+    {
+      !noIndex && (
+        <>
+          <link rel="alternate" hreflang="zh-CN" href="/" />
+          <link rel="alternate" hreflang="en" href="/en/" />
+          <link rel="alternate" hreflang="ja" href="/ja/" />
+          <link rel="alternate" hreflang="x-default" href="/" />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/app-icon.png" />
     <link rel="apple-touch-icon" href="/app-icon.png" />
@@ -61,5 +72,12 @@ const googleFontsHref =
   <body class="bg-paper text-ink antialiased selection:bg-forest-primary/15 selection:text-forest-deep">
     <a href="#main-content" class="skip-link">{dict.meta.skipToContent}</a>
     <slot />
+    {
+      trackVisit && (
+        <script is:inline>
+          {`(function(){try{var p=window.location.pathname||'/';if(p.indexOf('/admin-stats')===0)return;var k='xr_visited:'+p;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var body=JSON.stringify({path:p});if(navigator.sendBeacon){navigator.sendBeacon('/api/visit',new Blob([body],{type:'application/json'}));}else{fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});}}catch(e){}})();`}
+        </script>
+      )
+    }
   </body>
 </html>
